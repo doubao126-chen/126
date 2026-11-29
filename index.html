@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LI CHEN — Creative Portfolio (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#14213D',
+            cream: '#F4EDE0',
+            coral: '#FF6B5B',
+            burgundy: '#681F2B',
+            gold: '#B99A65'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            cnsans: ['"Noto Sans SC"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-navy: #14213D;
+      --bg-cream: #F4EDE0;
+      --accent-coral: #FF6B5B;
+      --theater-burgundy: #681F2B;
+      --theater-gold: #B99A65;
+    }
+
+    body {
+      background-color: var(--bg-navy);
+      color: var(--bg-cream);
+      font-family: "Inter", "Noto Sans SC", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 细腻胶片颗粒质感 */
+    .film-grain {
+      background-image: radial-gradient(rgba(244, 237, 224, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* 克制的滚动显现动画（默认保持可见，避免预览或慢滑时卡在不可见状态） */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 细分割线 */
+    .rule-cream { border-color: rgba(244, 237, 224, 0.16); }
+    .rule-navy { border-color: rgba(20, 33, 61, 0.14); }
+
+    /* 酒红丝绒剧场幕布（仅限视频容器内部） */
+    .velvet-curtain {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(38, 8, 14, 0.52) 0px,
+          rgba(104, 31, 43, 0.12) 14px,
+          rgba(26, 5, 9, 0.58) 28px
+        ),
+        linear-gradient(180deg, #7C2634 0%, #681F2B 52%, #47121B 100%);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55);
+      transition: transform 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+    }
+
+    .theater-stage.is-open .curtain-left {
+      transform: translateX(-102%);
+    }
+    .theater-stage.is-open .curtain-right {
+      transform: translateX(102%);
+    }
+    .theater-stage.is-open .curtain-valance {
+      opacity: 0.25;
+      transform: translateY(-65%);
+    }
+
+    /* 导航当前项高亮 */
+    .nav-pill.is-active {
+      background-color: #FF6B5B;
+      color: #14213D;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="selection:bg-coral selection:text-navy">
+
+  <!-- 顶部毛玻璃胶囊导航 -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <nav aria-label="Primary Navigation" class="max-w-3xl mx-auto pointer-events-auto flex items-center justify-between gap-2 px-3 sm:px-5 py-2 rounded-full bg-navy/75 backdrop-blur-md border border-cream/20 shadow-xl">
+      <a href="#hero" class="font-serif text-base sm:text-lg tracking-[0.14em] uppercase text-cream hover:text-coral transition-colors px-2 whitespace-nowrap">
+        LI CHEN
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2 text-[11px] sm:text-xs tracking-[0.16em] uppercase">
+        <a href="#hero" data-nav="hero" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-full text-cream/85 hover:text-coral transition-colors">HOME</a>
+        <a href="#about" data-nav="about" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-full text-cream/85 hover:text-coral transition-colors">ABOUT</a>
+        <a href="#works" data-nav="works" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-full text-cream/85 hover:text-coral transition-colors">WORKS</a>
+        <a href="#contact" data-nav="contact" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-full text-cream/85 hover:text-coral transition-colors">CONTACT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 轻提示 Toast -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-cream text-navy text-xs sm:text-sm font-medium shadow-2xl border border-navy/15 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Copied WeChat ID: FCWR18251819760 · 已复制微信号：FCWR18251819760
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 01 — HERO / 首页                                              -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between bg-navy text-cream film-grain pt-24 pb-12 px-5 sm:px-10 lg:px-16 overflow-hidden">
+    <!-- 背景视差大字水印 -->
+    <div id="heroParallaxBg" aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.04] transition-transform duration-300 ease-out">
+      <span class="font-serif text-[22vw] leading-none tracking-[0.08em] uppercase whitespace-nowrap">
+        LI CHEN
+      </span>
+    </div>
+
+    <!-- 顶部元信息 -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs tracking-[0.22em] uppercase text-cream/65 border-b rule-cream pb-4">
+      <span>CREATIVE PORTFOLIO</span>
+      <span class="text-coral font-medium">2026–2027</span>
+      <span>CINEMATIC · EDITORIAL · AIGC</span>
+    </div>
+
+    <!-- 主视觉区 -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto my-auto py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="text-xs tracking-[0.24em] uppercase text-coral">
+          01 / OPENING REEL
+        </p>
+
+        <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl xl:text-[6.5rem] font-semibold tracking-[0.03em] leading-[0.95] text-cream">
+          LI CHEN
+        </h1>
+
+        <p class="font-serif italic text-2xl sm:text-3xl md:text-4xl text-cream/90 leading-snug">
+          Ideas into Stories. Stories into Impact.
+        </p>
+
+        <p class="font-cnsans text-sm sm:text-base text-cream/80 tracking-wide">
+          创意策划 · 视觉叙事 · 品牌传播 · AIGC 创作
+        </p>
+
+        <div class="pt-3 flex flex-wrap items-center gap-4">
+          <a href="#works" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-coral text-navy text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase hover:bg-cream transition-colors shadow-lg">
+            <span>Explore Selected Works · 浏览精选作品</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#about" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-cream/30 text-cream/85 text-xs sm:text-sm tracking-[0.14em] uppercase hover:border-cream hover:text-cream transition-colors">
+            <span>About Li Chen · 关于我</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 首页第 01 幕构图画板（完整无裁切） -->
+      <div class="lg:col-span-5">
+        <button type="button" onclick="openLightbox(1)" aria-label="Enlarge Plate 01 Cover Visual · 放大查看第 01 页封面视觉" class="group w-full text-left rounded-2xl bg-cream text-navy p-5 sm:p-7 shadow-2xl border border-cream/30 transition-transform duration-500 hover:-translate-y-1.5 focus:outline-none focus:ring-2 focus:ring-coral">
+          <div class="flex items-center justify-between text-[11px] tracking-[0.2em] uppercase text-navy/60 border-b rule-navy pb-3 mb-4">
+            <span>PLATE 01 / 45 · COVER ART</span>
+            <span class="text-coral font-semibold group-hover:translate-x-0.5 transition-transform">ZOOM · 放大 ↗</span>
+          </div>
+
+          <div id="heroCoverPlate" class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-navy text-cream relative flex flex-col justify-between p-5 sm:p-6 border border-navy/15">
+            <!-- 编辑式构图视觉插画（导入 PDF 后将自动替换为第 1 页高清画面） -->
+            <svg viewBox="0 0 400 300" class="w-full h-full object-contain" role="img" aria-label="Li Chen Creative Portfolio Cover Visual">
+              <defs>
+                <linearGradient id="coverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1D315C" />
+                  <stop offset="100%" stop-color="#14213D" />
+                </linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#coverGrad)" />
+              <circle cx="315" cy="82" r="54" fill="#FF6B5B" fill-opacity="0.22" />
+              <circle cx="315" cy="82" r="28" fill="#F4EDE0" fill-opacity="0.12" />
+              <line x1="28" y1="54" x2="372" y2="54" stroke="#F4EDE0" stroke-opacity="0.22" stroke-width="1" />
+              <line x1="28" y1="248" x2="372" y2="248" stroke="#F4EDE0" stroke-opacity="0.22" stroke-width="1" />
+              <text x="28" y="40" fill="#FF6B5B" font-size="11" letter-spacing="3" font-family="Inter, sans-serif">PORTFOLIO EDITION · 2026–2027</text>
+              <text x="28" y="132" fill="#F4EDE0" font-size="44" font-weight="600" font-family="Cormorant Garamond, Georgia, serif">Li Chen</text>
+              <text x="28" y="164" fill="#F4EDE0" fill-opacity="0.82" font-size="15" font-style="italic" font-family="Cormorant Garamond, Georgia, serif">Ideas into Stories. Stories into Impact.</text>
+              <text x="28" y="202" fill="#F4EDE0" fill-opacity="0.72" font-size="12" font-family="Noto Sans SC, sans-serif">创意策划 · 视觉叙事 · 品牌传播 · AIGC 创作</text>
+              <text x="28" y="272" fill="#F4EDE0" fill-opacity="0.55" font-size="10" letter-spacing="2.5" font-family="Inter, sans-serif">09 SELECTED WORKS · 03 REELS</text>
+              <text x="372" y="272" text-anchor="end" fill="#FF6B5B" font-size="10" letter-spacing="2.5" font-family="Inter, sans-serif">01 / 45</text>
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-navy/60 border-t rule-navy pt-3 mt-4">
+            <span>Li Chen · 李辰个人作品集</span>
+            <span>CLICK TO ZOOM</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 底部提示 -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto flex items-center justify-between text-[11px] tracking-[0.2em] uppercase text-cream/55 border-t rule-cream pt-4">
+      <span>SCROLL TO EXPLORE · 向下滑动浏览</span>
+      <span>01 / HERO</span>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 02 — ABOUT / 关于我                                           -->
+  <!-- ===================================================================== -->
+  <section id="about" class="bg-cream text-navy py-20 sm:py-28 px-5 sm:px-10 lg:px-16 border-t rule-navy">
+    <div class="max-w-7xl mx-auto reveal">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b rule-navy pb-6 mb-12">
+        <div>
+          <p class="text-xs tracking-[0.22em] uppercase text-coral mb-2">02 / PROFILE &amp; PHILOSOPHY</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-navy tracking-tight">ABOUT ME.</h2>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="font-serif italic text-xl sm:text-2xl text-navy/90">Ideas into Stories. Stories into Impact.</p>
+          <p class="font-cnsans text-xs sm:text-sm text-navy/70 mt-1">从创意出发，以叙事连接世界。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <!-- 左侧：编辑式档案卡 -->
+        <div class="lg:col-span-5">
+          <button type="button" onclick="openLightbox(2)" aria-label="Inspect Plate 02 About Visual · 放大查看第 02 页关于我档案" class="group w-full text-left rounded-2xl bg-navy text-cream p-5 sm:p-7 shadow-xl transition-transform duration-300 hover:-translate-y-1">
+            <div class="flex items-center justify-between text-[11px] tracking-[0.2em] uppercase text-cream/60 border-b rule-cream pb-3 mb-4">
+              <span>DOSSIER · PLATE 02</span>
+              <span class="text-coral">INSPECT · 放大 ↗</span>
+            </div>
+
+            <div id="aboutDossierPlate" class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#1A2B4F] border rule-cream mb-4">
+              <svg viewBox="0 0 400 300" class="w-full h-full object-contain" role="img" aria-label="About Li Chen Visual Plate">
+                <rect width="400" height="300" fill="#1A2B4F" />
+                <rect x="24" y="24" width="352" height="252" rx="12" fill="none" stroke="#F4EDE0" stroke-opacity="0.18" />
+                <circle cx="104" cy="112" r="42" fill="#FF6B5B" fill-opacity="0.25" />
+                <path d="M58 214 C64 172, 144 172, 150 214 Z" fill="#F4EDE0" fill-opacity="0.85" />
+                <circle cx="104" cy="108" r="22" fill="#F4EDE0" fill-opacity="0.92" />
+                <text x="174" y="96" fill="#FF6B5B" font-size="11" letter-spacing="2.5" font-family="Inter, sans-serif">01 / WHO I AM</text>
+                <text x="174" y="128" fill="#F4EDE0" font-size="28" font-weight="600" font-family="Cormorant Garamond, serif">Li Chen</text>
+                <text x="174" y="154" fill="#F4EDE0" fill-opacity="0.8" font-size="12" font-family="Noto Sans SC, sans-serif">创意策划 · 视觉叙事 · AIGC</text>
+                <text x="174" y="182" fill="#F4EDE0" fill-opacity="0.65" font-size="11" font-family="Inter, sans-serif">Creative Strategy &amp; Storytelling</text>
+                <line x1="48" y1="244" x2="352" y2="244" stroke="#F4EDE0" stroke-opacity="0.15" />
+                <text x="48" y="263" fill="#F4EDE0" fill-opacity="0.6" font-size="10" letter-spacing="2" font-family="Inter, sans-serif">09 SELECTED WORKS · 03 REELS</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-white/[0.05] border rule-cream p-3.5">
+                <p class="font-serif text-2xl text-coral font-semibold">09</p>
+                <p class="text-[11px] tracking-[0.14em] uppercase text-cream/70 mt-0.5">Selected Works · 精选项目</p>
+              </div>
+              <div class="rounded-xl bg-white/[0.05] border rule-cream p-3.5">
+                <p class="font-serif text-2xl text-coral font-semibold">03</p>
+                <p class="text-[11px] tracking-[0.14em] uppercase text-cream/70 mt-0.5">Video Reels · 影像剧场</p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- 右侧：四部分双语内容 + 四大核心能力 -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="border-b rule-navy pb-6">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-coral mb-2">01 / WHO I AM · 身份定位</p>
+            <p class="font-sans text-sm sm:text-base text-navy/90 leading-relaxed mb-1.5">
+              I am a media student specialising in creative planning, with a strong interest in storytelling, visual communication and emerging technologies.
+            </p>
+            <p class="font-cnsans text-sm text-navy/75 leading-relaxed">
+              我是一名专注于创意策划的传媒专业学生，长期关注叙事表达、视觉传播与新兴媒介技术。
+            </p>
+          </div>
+
+          <div class="border-b rule-navy pb-6">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-coral mb-2">02 / WHAT I DO · 创作方向</p>
+            <p class="font-sans text-sm sm:text-base text-navy/90 leading-relaxed mb-1.5">
+              I explore the intersection of brand communication, film production and AIGC, transforming ideas into engaging visual experiences.
+            </p>
+            <p class="font-cnsans text-sm text-navy/75 leading-relaxed">
+              我探索品牌传播、影视创作与 AIGC 的融合，将抽象构思转化为具象且富有感染力的视觉体验。
+            </p>
+          </div>
+
+          <div class="border-b rule-navy pb-6">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-coral mb-2">03 / CREATIVE PHILOSOPHY · 创作理念</p>
+            <p class="font-serif italic text-xl sm:text-2xl text-navy mb-1">
+              “Creativity is not just about making things look different, but making ideas mean something.”
+            </p>
+            <p class="font-cnsans text-sm text-navy/75 leading-relaxed">
+              创意不仅在于呈现与众不同的视觉形式，更在于赋予每个想法真实而深远的意义。
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-coral mb-4">04 / CREATIVE TOOLKIT · 核心能力</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl border rule-navy bg-white/55 p-4">
+                <span class="font-serif text-lg text-coral font-semibold">01</span>
+                <h3 class="font-sans font-semibold text-navy text-sm sm:text-base mt-1">Creative Strategy</h3>
+                <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-0.5">创意策划与品牌策略</p>
+              </div>
+              <div class="rounded-xl border rule-navy bg-white/55 p-4">
+                <span class="font-serif text-lg text-coral font-semibold">02</span>
+                <h3 class="font-sans font-semibold text-navy text-sm sm:text-base mt-1">Visual Storytelling</h3>
+                <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-0.5">视觉叙事与影视表达</p>
+              </div>
+              <div class="rounded-xl border rule-navy bg-white/55 p-4">
+                <span class="font-serif text-lg text-coral font-semibold">03</span>
+                <h3 class="font-sans font-semibold text-navy text-sm sm:text-base mt-1">Integrated Communication</h3>
+                <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-0.5">整合营销与传播策划</p>
+              </div>
+              <div class="rounded-xl border rule-navy bg-white/55 p-4">
+                <span class="font-serif text-lg text-coral font-semibold">04</span>
+                <h3 class="font-sans font-semibold text-navy text-sm sm:text-base mt-1">AIGC Production</h3>
+                <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-0.5">AI 视觉与视频内容创作</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 03 — SELECTED WORKS / 九大项目索引目录                        -->
+  <!-- ===================================================================== -->
+  <section id="works" class="bg-navy text-cream film-grain py-20 sm:py-28 px-5 sm:px-10 lg:px-16 border-t rule-cream">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b rule-cream pb-6 mb-12 reveal">
+        <div>
+          <p class="text-xs tracking-[0.22em] uppercase text-coral mb-2">03 / PROJECT INDEX · 作品目录</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-cream tracking-tight">SELECTED WORKS</h2>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="font-serif text-2xl sm:text-3xl text-coral font-semibold">09 PROJECTS</p>
+          <p class="font-cnsans text-xs sm:text-sm text-cream/70 mt-0.5">Click any project to jump · 点击项目跳转至详情章节</p>
+        </div>
+      </div>
+
+      <!-- 九张项目索引卡片 -->
+      <div id="worksIndexGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 04 — 九大项目详情展厅与三座 16:9 酒红丝绒视频剧场              -->
+  <!-- ===================================================================== -->
+  <main id="projectShowcases" aria-label="Selected Projects Showcases"></main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 05 — CONTACT / 联系方式                                       -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-cream text-navy py-20 sm:py-28 px-5 sm:px-10 lg:px-16 border-t rule-navy">
+    <div class="max-w-7xl mx-auto reveal">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b rule-navy pb-6 mb-12">
+        <div>
+          <p class="text-xs tracking-[0.22em] uppercase text-coral mb-2">05 / CONTACT &amp; CLOSING · 联系与致谢</p>
+          <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-navy tracking-tight">GET IN TOUCH.</h2>
+        </div>
+        <button type="button" onclick="scrollToTop()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy text-cream text-xs tracking-[0.16em] uppercase hover:bg-coral hover:text-navy transition-colors">
+          <span>Back to Top · 返回顶部</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        <a href="tel:18251819760" class="group rounded-2xl border rule-navy bg-white/60 hover:bg-navy hover:text-cream p-6 sm:p-8 transition-colors duration-300">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-coral mb-2">PHONE · 联系电话</p>
+          <p class="font-serif text-2xl sm:text-3xl font-semibold">18251819760</p>
+          <p class="text-xs opacity-70 mt-2">Tap to call · 点击拨打电话 ↗</p>
+        </a>
+
+        <a href="mailto:applicationlichen@163.com" class="group rounded-2xl border rule-navy bg-white/60 hover:bg-navy hover:text-cream p-6 sm:p-8 transition-colors duration-300">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-coral mb-2">EMAIL · 电子邮箱</p>
+          <p class="font-sans text-lg sm:text-xl font-semibold break-all">applicationlichen@163.com</p>
+          <p class="text-xs opacity-70 mt-2">Send an email · 点击发送邮件 ↗</p>
+        </a>
+
+        <button type="button" onclick="copyWechat()" class="group text-left rounded-2xl border rule-navy bg-white/60 hover:bg-navy hover:text-cream p-6 sm:p-8 transition-colors duration-300">
+          <p class="text-[11px] tracking-[0.2em] uppercase text-coral mb-2">WECHAT · 微信联系</p>
+          <p class="font-sans text-lg sm:text-xl font-semibold break-all">FCWR18251819760</p>
+          <p class="text-xs opacity-70 mt-2">Copy WeChat ID · 点击复制微信号</p>
+        </button>
+      </div>
+
+      <div class="border-t rule-navy pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="font-serif text-xl sm:text-2xl tracking-[0.06em] uppercase text-navy">
+          CURIOUS BY NATURE. CREATIVE BY PRACTICE.
+        </p>
+        <p class="text-xs tracking-[0.16em] uppercase text-navy/60">
+          LI CHEN · PORTFOLIO 2026–2027 · 李辰个人作品集
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 全屏无裁切 LIGHTBOX 放大看图弹窗                                      -->
+  <!-- ===================================================================== -->
+  <div id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Lightbox Plate Viewer · 作品画板放大查看器" class="fixed inset-0 z-50 hidden opacity-0 bg-navy/95 backdrop-blur-md transition-opacity duration-300 flex flex-col justify-between p-4 sm:p-6">
+    <!-- 顶部栏 -->
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-4 text-cream">
+      <div class="min-w-0">
+        <p id="lbProjTag" class="text-[11px] tracking-[0.2em] uppercase text-coral truncate"></p>
+        <h3 id="lbSlideHeading" class="font-serif text-xl sm:text-2xl text-cream truncate"></h3>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="lbPageCounter" class="text-xs sm:text-sm font-mono tracking-widest px-3 py-1 rounded-full border border-cream/25 text-cream/90">
+          01 / 45
+        </span>
+        <button type="button" onclick="closeLightbox()" aria-label="Close Lightbox · 关闭放大视图" class="px-4 py-2 rounded-full bg-cream text-navy text-xs font-semibold tracking-[0.14em] uppercase hover:bg-coral transition-colors">
+          CLOSE · 关闭 ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- 中央画板舞台（支持触摸滑动） -->
+    <div id="lbSwipeStage" class="relative flex-1 max-w-6xl w-full mx-auto my-4 flex items-center justify-center">
+      <button type="button" onclick="stepLightbox(-1)" aria-label="Previous Plate · 上一页" class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full border border-cream/25 bg-navy/70 text-cream hover:border-coral hover:text-coral transition-colors mr-3 shrink-0">
+        ←
+      </button>
+
+      <div id="lbViewport" class="w-full flex items-center justify-center"></div>
+
+      <button type="button" onclick="stepLightbox(1)" aria-label="Next Plate · 下一页" class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full border border-cream/25 bg-navy/70 text-cream hover:border-coral hover:text-coral transition-colors ml-3 shrink-0">
+        →
+      </button>
+    </div>
+
+    <!-- 底部说明与移动端前后按钮 -->
+    <div class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/75">
+      <p id="lbSlideCaption" class="text-center sm:text-left line-clamp-2"></p>
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="stepLightbox(-1)" class="px-4 py-2 rounded-full border border-cream/25 text-cream hover:border-coral hover:text-coral transition-colors">
+          ← PREV · 上一页
+        </button>
+        <button type="button" onclick="stepLightbox(1)" class="px-4 py-2 rounded-full border border-cream/25 text-cream hover:border-coral hover:text-coral transition-colors">
+          NEXT · 下一页 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部轻量 PDF 载入栏（支持本地导入、本地会话暂存与同目录 PDF 自动读取） -->
+  <div id="pdfBridgeBar" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full bg-navy/90 text-cream border border-cream/25 px-3.5 py-2 shadow-2xl backdrop-blur-md text-xs">
+    <label for="pdfFileInput" class="cursor-pointer px-3 py-1 rounded-full bg-coral text-navy font-semibold hover:bg-cream transition-colors">
+      Load PDF · 导入 PDF
+    </label>
+    <input id="pdfFileInput" type="file" accept="application/pdf" class="hidden" />
+    <span id="pdfBridgeStatus" class="text-cream/80 max-w-[210px] truncate">Built-in Visuals · 内置视觉</span>
+  </div>
+
+  <!-- PDF.js 与 YouTube IFrame API -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    // =========================================================================
+    // 0. 核心数据配置（三条 YouTube 剧场、九大项目与 45 页画板档案）
+    // =========================================================================
+    const THEATER_CONFIGS = [
+      {
+        id: 'theater-01',
+        afterProject: '01',
+        label: 'VIDEO 01',
+        videoId: 'xLZUCBcpY5g',
+        enTitle: 'Yuli Shanjin · The Quest for Fragrance',
+        cnTitle: '予里山人《寻香记》概念短片'
+      },
+      {
+        id: 'theater-02',
+        afterProject: '02',
+        label: 'VIDEO 02',
+        videoId: 'GZQjuaC3Umg',
+        enTitle: 'Jianlibao · Go Further with Joy',
+        cnTitle: '健力宝《尽兴，去更远的地方》传播短片'
+      },
+      {
+        id: 'theater-03',
+        afterProject: '08',
+        label: 'VIDEO 03',
+        videoId: '1oc8pWNlNDo',
+        enTitle: 'Night of Magic · Studio Show',
+        cnTitle: '《魔法之夜》演播室节目'
+      }
+    ];
+
+    const PROJECTS_DATA = [
+      {
+        num: '01',
+        slug: 'project-01-yuli',
+        enTitle: 'Yuli Shanjin',
+        cnTitle: '予里山人《寻香记》品牌叙事与色彩系统',
+        category: 'BRAND NARRATIVE & VISUAL SYSTEM · 品牌叙事与视觉体系',
+        pageRange: [3, 10],
+        summary: '围绕东方山林意象构建品牌叙事弧线，提炼“生 → 悟 → 行 → 见”四重体验与东方自然色系。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">STAGE 01 · 生</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">Awakening</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">山林晨雾与草木初醒，建立感官第一印象。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">STAGE 02 · 悟</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">Contemplation</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">在香气层次流转中体会东方静谧与时间留白。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">STAGE 03 · 行</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">Journey</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">循径入山，将叙事延伸至空间、器物与影像。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">STAGE 04 · 见</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">Insight</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">回归本心与自然秩序，沉淀持久品牌记忆。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 3, title: 'Selected Works Index · 作品目录', caption: '九大作品目录总览与叙事结构规划', swatches: ['#14213D', '#F4EDE0', '#FF6B5B'] },
+          { page: 4, title: 'Yuli Shanjin · Opening · 寻香开篇', caption: '《寻香记》项目开篇与核心概念定位', swatches: ['#4A6B5D', '#9BB0A5', '#D8CFC2'] },
+          { page: 5, title: 'Brand Positioning & Value · 品牌价值', caption: '东方香氛赛道差异化与核心价值锚点', swatches: ['#3A5A40', '#A3B18A', '#DAD7CD'] },
+          { page: 6, title: 'Competitive Landscape · 竞品洞察', caption: '竞品维度拆解与山林叙事切入点', swatches: ['#2F4858', '#86BBD8', '#F2E8CF'] },
+          { page: 7, title: 'The Quest for Fragrance · 叙事脉络', caption: '《寻香记》五幕故事线与情绪曲线', swatches: ['#586F6B', '#B8C4C2', '#EAE2D6'] },
+          { page: 8, title: 'Eastern Color System · 东方色系', caption: '山林青灰、苔绿与暖石色彩规范', swatches: ['#4E6766', '#7F9A8A', '#C9B79C', '#2B3A42'] },
+          { page: 9, title: 'Visual & AIGC Direction · 视觉与 AIGC', caption: '视觉光影风格与 AIGC 画面生成规范', swatches: ['#3D5A5B', '#9FB3A8', '#E6DEC8'] },
+          { page: 10, title: 'Four-Step Experience Loop · 四重体验', caption: '生 → 悟 → 行 → 见 品牌体验闭环', swatches: ['#2C4257', '#6E9075', '#F4EDE0'] }
+        ]
+      },
+      {
+        num: '02',
+        slug: 'project-02-jianlibao',
+        enTitle: 'Jianlibao Campaign',
+        cnTitle: '健力宝《尽兴，去更远的地方》传播与 IP 延展',
+        category: 'CAMPAIGN & IP EXTENSION · 整合传播与 IP 延展',
+        pageRange: [11, 14],
+        summary: '以气泡唤醒集体记忆，串联三幕成长弧线与“健小宝”多元角色延展。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">IP VARIANT 01 · 日常陪伴</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">陪伴版</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">贴近日常情绪与轻盈陪伴感，拉近年轻受众距离。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">IP VARIANT 02 · 本土烟火</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">乡土版</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">根植本土烟火气与真实生活场景，唤醒亲切共鸣。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">IP VARIANT 03 · 突破极限</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">冠军版</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/75 mt-2">强化拼搏向上与突破极限的能量符号。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 11, title: 'Go Further with Joy · 传播主张', caption: '健力宝传播主视觉与核心主张', swatches: ['#E85D04', '#FAA307', '#14213D'] },
+          { page: 12, title: 'Bubble Memory & Growth Arc · 成长弧线', caption: '气泡意象与三幕式青春成长叙事', swatches: ['#F48C06', '#FFBA08', '#1D3557'] },
+          { page: 13, title: 'Jianxiaobao IP System · IP 设定', caption: '“健小宝”角色设定与情绪表达矩阵', swatches: ['#D00000', '#F48C06', '#F4EDE0'] },
+          { page: 14, title: 'Multi-Scenario IP Extension · 多元延展', caption: '陪伴版 / 乡土版 / 冠军版场景延展', swatches: ['#E85D04', '#2A9D8F', '#14213D'] }
+        ]
+      },
+      {
+        num: '03',
+        slug: 'project-03-nbi-olympics',
+        enTitle: 'NBI Paradox & 2008 Olympics',
+        cnTitle: 'NBI 悖论与 2008 北京奥运会传播洞察',
+        category: 'STRATEGIC COMMUNICATION · 战略传播研究',
+        pageRange: [15, 18],
+        summary: '剖析高关注度与综合国家品牌指数反差，探讨符号双重编码与长期关系构建。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">PARADOX INSIGHT · 传播悖论</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">事件引爆 ≠ 关系沉淀</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">大型盛事能带来瞬时曝光峰值，但持续的品牌好感与信任需要多维符号编码与长期沟通机制。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">FOUR DIMENSIONS · 四维拆解</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">理念 · 符号 · 技术 · 传播</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">从文化理念转译到视觉符号双重编码，建立跨文化可理解的叙事桥梁。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 15, title: 'NBI Paradox · Introduction · 课题缘起', caption: '国家品牌指数（NBI）视角下的传播课题' },
+          { page: 16, title: 'Attention vs. Perception Gap · 认知落差', caption: '高关注度与综合评价之间的认知落差分析' },
+          { page: 17, title: 'Dual Coding & Symbolism · 符号编码', caption: '文化符号双重编码与视觉转译策略' },
+          { page: 18, title: 'Event Surge vs. Long-Term Bond · 长期关系', caption: '短期事件传播与长期关系构建对比' }
+        ]
+      },
+      {
+        num: '04',
+        slug: 'project-04-muji-imc',
+        enTitle: 'MUJI Integrated Marketing',
+        cnTitle: '无印良品（MUJI）整合营销传播战略',
+        category: 'INTEGRATED MARKETING · 整合营销传播',
+        pageRange: [19, 26],
+        summary: '结合 SWOT、ZMET 隐喻洞察、用户数据闭环与 4R 危机响应，重塑生活诗意表达。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">01 / AUDIT · 现状诊断</p>
+              <h4 class="font-serif text-xl font-semibold text-navy mt-1">SWOT 优先级</h4>
+              <p class="font-cnsans text-xs text-navy/75 mt-1.5">梳理优势、短板、机会与挑战的行动排序。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">02 / METAPHOR · 隐喻洞察</p>
+              <h4 class="font-serif text-xl font-semibold text-navy mt-1">ZMET 深层隐喻</h4>
+              <p class="font-cnsans text-xs text-navy/75 mt-1.5">提炼“生活的诗意”与克制美学洞察。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">03 / DATA LOOP · 数据闭环</p>
+              <h4 class="font-serif text-xl font-semibold text-navy mt-1">全链路数据闭环</h4>
+              <p class="font-cnsans text-xs text-navy/75 mt-1.5">打通线上触点与线下门店体验反馈。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-5">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">04 / 4R &amp; 4Cs · 沟通响应</p>
+              <h4 class="font-serif text-xl font-semibold text-navy mt-1">响应与沟通矩阵</h4>
+              <p class="font-cnsans text-xs text-navy/75 mt-1.5">建立透明及时的沟通与信任修复机制。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 19, title: 'MUJI IMC Strategy · Cover · 战略提案', caption: '无印良品整合营销传播战略提案总览' },
+          { page: 20, title: 'SWOT & Market Diagnosis · 市场诊断', caption: '品牌现状诊断与核心机会点识别' },
+          { page: 21, title: 'ZMET Consumer Insight · 隐喻提取', caption: 'ZMET 隐喻提取与用户深层情感需求' },
+          { page: 22, title: 'Poetics of Everyday Life · 生活诗意', caption: '“生活的诗意”核心沟通主题确立' },
+          { page: 23, title: 'Omnichannel Data Loop · 数据闭环', caption: '前后端数据联动与会员触点闭环' },
+          { page: 24, title: 'PR & Controversy Case Study · 舆情案例', caption: '舆情场域中的品牌立场与沟通边界' },
+          { page: 25, title: '4R Crisis Response · 危机响应', caption: '4R 危机管理框架下的行动步骤' },
+          { page: 26, title: '4Cs Communication Matrix · 沟通矩阵', caption: '面向消费者的 4Cs 整合传播矩阵' }
+        ]
+      },
+      {
+        num: '05',
+        slug: 'project-05-burning',
+        enTitle: 'Burning · Semiotic Study',
+        cnTitle: '《燃烧》意象符号与思想表达解析',
+        category: 'FILM & SEMIOTICS · 影像符号分析',
+        pageRange: [27, 28],
+        summary: '围绕“小饥饿”与“大饥饿”、温室、钟表等核心意象，拆解影片的悬疑与存在主义张力。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">SYMBOLIC TENSION · 符号张力</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">可见线索与不可见隐喻</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">通过重复出现的空间与时间意象，制造真假难辨的叙事留白。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">THEMATIC CORE · 思想核心</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">存在焦虑与社会处境</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">将个人情感困境投射到更宏大的阶层与时代语境之中。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 27, title: 'Burning · Imagery & Symbols · 意象梳理', caption: '核心意象梳理与叙事线索拆解' },
+          { page: 28, title: 'Hunger Metaphors & Meaning · 饥饿隐喻', caption: '“饥饿”隐喻层层递进的思想表达分析' }
+        ]
+      },
+      {
+        num: '06',
+        slug: 'project-06-taste-of-home',
+        enTitle: 'Taste of Home',
+        cnTitle: '《家的滋味》C-STAR 故事开发与拍摄企划',
+        category: 'DOCUMENTARY & STORYTELLING · 纪实叙事与企划',
+        pageRange: [29, 31],
+        summary: '运用 C-STAR 五维故事结构规划人物、场景、任务、行动与结果，打造真实温暖的家庭影像。',
+        editorialHtml: `
+          <div class="rounded-xl border rule-navy bg-white/75 p-6">
+            <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">C-STAR FRAMEWORK · 五维故事结构</p>
+            <h4 class="font-serif text-2xl font-semibold text-navy mt-1">Characters · Settings · Task · Action · Result</h4>
+            <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">以一道家常味为切口，通过人物互动与镜头细节呈现代际情感与生活温度。</p>
+          </div>
+        `,
+        pages: [
+          { page: 29, title: 'Taste of Home · Concept · 选题缘起', caption: '《家的滋味》选题缘起与情感基调' },
+          { page: 30, title: 'C-STAR Narrative Structure · 五维框架', caption: 'C-STAR 五维框架拆解故事脉络' },
+          { page: 31, title: 'Shooting & Interview Plan · 拍摄方案', caption: '分阶段拍摄方案、镜头语言与访谈提纲' }
+        ]
+      },
+      {
+        num: '07',
+        slug: 'project-07-publishing',
+        enTitle: 'Book & Magazine Publishing',
+        cnTitle: '图书与杂志出版流程研究',
+        category: 'EDITORIAL & PUBLISHING · 出版与编辑流程',
+        pageRange: [32, 38],
+        summary: '对比多元出版模式，并梳理《三联生活周刊》周三至周五的高效编辑协作节奏。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">BOOK PUBLISHING · 图书出版</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">出版模式与经典案例</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">梳理选题策划、审校设计到发行推广的关键节点与商业逻辑。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">WEEKLY MAGAZINE RHYTHM · 周刊节律</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">深度报道与周刊节律</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">解析周刊选题会、采写打磨、版面编排与截稿定版的协同机制。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 32, title: 'Publishing Workflow · Overview · 流程导览', caption: '图书与期刊出版流程研究导览' },
+          { page: 33, title: 'Three Publishing Models · 三大模式', caption: '传统出版、自主出版与合作出版模式对比' },
+          { page: 34, title: 'Case Study · Classic Book · 图书案例', caption: '畅销图书出版与内容运营案例拆解' },
+          { page: 35, title: 'Sanlian Lifeweek · Rhythm I · 选题策划', caption: '周刊选题策划与深度采访推进机制' },
+          { page: 36, title: 'Sanlian Lifeweek · Rhythm II · 稿件打磨', caption: '稿件打磨、事实核查与编辑协同' },
+          { page: 37, title: 'Sanlian Lifeweek · Rhythm III · 版面编排', caption: '视觉版面编排与封面叙事呈现' },
+          { page: 38, title: 'Sanlian Lifeweek · Finalization · 出刊定版', caption: '出刊前质检、印刷对接与发行闭环' }
+        ]
+      },
+      {
+        num: '08',
+        slug: 'project-08-night-of-magic',
+        enTitle: 'Night of Magic',
+        cnTitle: '《魔法之夜》演播室节目策划与出镜主持',
+        category: 'STUDIO SHOW & HOSTING · 演播室策划与主持',
+        pageRange: [39, 41],
+        summary: '围绕奇幻主题策划演播室访谈与互动环节，结合三次录制复盘提升镜头表现力。',
+        editorialHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">PROGRAM DESIGN · 节目策划</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">演播室节奏与互动环节</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">设计主题访谈、道具互动与节奏转场，增强棚内录制的沉浸感与观赏性。</p>
+            </div>
+            <div class="rounded-xl border rule-navy bg-white/75 p-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">ON-CAMERA GROWTH · 录制复盘</p>
+              <h4 class="font-serif text-2xl font-semibold text-navy mt-1">三次录制迭代复盘</h4>
+              <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">从控场衔接、肢体仪态到情绪张力逐步优化，完成完整作品成片。</p>
+            </div>
+          </div>
+        `,
+        pages: [
+          { page: 39, title: 'Night of Magic · Studio Show · 舞台策划', caption: '《魔法之夜》演播室节目策划与舞台视觉' },
+          { page: 40, title: 'Hosting & Recording Review · 主持复盘', caption: '三次录制复盘与主持表达成长轨迹' },
+          { page: 41, title: 'Production Takeaways · 制作总结', caption: '演播室制作与现场统筹核心经验总结' }
+        ]
+      },
+      {
+        num: '09',
+        slug: 'project-09-chen-kaige',
+        enTitle: 'Chen Kaige Auteur Study',
+        cnTitle: '陈凯歌导演风格与电影美学研究',
+        category: 'AUTEUR & FILM AESTHETICS · 导演风格与美学',
+        pageRange: [42, 45],
+        summary: '梳理不同创作阶段的代表作品与美学演进，总结导演在影像构图与叙事上的方法论。',
+        editorialHtml: `
+          <div class="rounded-xl border rule-navy bg-white/75 p-6">
+            <p class="text-xs tracking-[0.2em] uppercase text-coral font-semibold">AUTEUR METHODOLOGY · 创作方法论</p>
+            <h4 class="font-serif text-2xl font-semibold text-navy mt-1">历史镜像、视觉仪式与人物命运</h4>
+            <p class="font-cnsans text-xs sm:text-sm text-navy/80 mt-2 leading-relaxed">考察跨时期创作风格演变，提炼导演对空间调度、色彩情绪与戏剧张力的把控。</p>
+          </div>
+        `,
+        pages: [
+          { page: 42, title: 'Chen Kaige · Filmography · 代表作品', caption: '代表作年表与创作阶段脉络梳理' },
+          { page: 43, title: 'Visual & Narrative Aesthetics · 影像美学', caption: '影像风格、场景调度与戏剧张力分析' },
+          { page: 44, title: 'Directorial Methodology · 导演方法', caption: '四大创作方法论提炼与总结' },
+          { page: 45, title: 'Portfolio Epilogue · 作品集尾声', caption: '作品集收束与持续创作展望' }
+        ]
+      }
+    ];
+
+    const PAGE_ARCHIVE = {
+      1: { page: 1, proj: '01 / OPENING REEL', title: 'LI CHEN · Portfolio 2026–2027 · 李辰作品集', caption: 'Ideas into Stories. Stories into Impact. · 创意策划 · 视觉叙事 · AIGC 创作' },
+      2: { page: 2, proj: '02 / ABOUT ME', title: 'Profile & Creative Philosophy · 关于我与理念', caption: '创意策划 · 视觉叙事 · 品牌传播 · AIGC 内容创作' }
+    };
+    PROJECTS_DATA.forEach((p) => {
+      p.pages.forEach((pg) => {
+        PAGE_ARCHIVE[pg.page] = {
+          page: pg.page,
+          proj: `${p.num} / ${p.enTitle}`,
+          title: pg.title,
+          caption: pg.caption,
+          swatches: pg.swatches
+        };
+      });
+    });
+
+    let activeLightboxPage = 1;
+    const renderedPdfPages = {}; // 缓存 PDF 每一页渲染出的 DataURL 图片
+
+    // 配置 PDF.js Worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // 同步 Hero 与 About 画框为导入的 PDF 第 1、2 页高清图
+    function syncStaticPlatesWithPdf() {
+      const heroPlate = document.getElementById('heroCoverPlate');
+      if (heroPlate && renderedPdfPages[1]) {
+        heroPlate.innerHTML = `<img src="${renderedPdfPages[1]}" alt="Plate 01 Cover · 第 1 页封面" class="w-full h-full object-contain" />`;
+      }
+      const aboutPlate = document.getElementById('aboutDossierPlate');
+      if (aboutPlate && renderedPdfPages[2]) {
+        aboutPlate.innerHTML = `<img src="${renderedPdfPages[2]}" alt="Plate 02 About · 第 2 页档案" class="w-full h-full object-contain" />`;
+      }
+    }
+
+    // 将 PDF 阵列数据逐页渲染成高清图片并刷新全站
+    async function ingestPdfArrayBuffer(arrayBuffer, sourceLabel) {
+      const statusEl = document.getElementById('pdfBridgeStatus');
+      if (!window.pdfjsLib) {
+        if (statusEl) statusEl.textContent = 'PDF Engine Unavailable · 引擎未就绪';
+        return;
+      }
+      try {
+        if (statusEl) statusEl.textContent = 'Parsing PDF · 正在解析 PDF...';
+        const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+        const pdfDoc = await loadingTask.promise;
+        const total = pdfDoc.numPages;
+
+        for (let p = 1; p <= total; p++) {
+          const page = await pdfDoc.getPage(p);
+          const viewport = page.getViewport({ scale: 1.5 });
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          renderedPdfPages[p] = canvas.toDataURL('image/jpeg', 0.9);
+          if (statusEl && (p % 5 === 0 || p === total)) {
+            statusEl.textContent = `Loaded ${p}/${total}p (${sourceLabel})`;
+          }
+        }
+
+        syncStaticPlatesWithPdf();
+        renderWorksIndex();
+        renderProjectShowcases();
+        const lbOverlay = document.getElementById('lightboxOverlay');
+        if (lbOverlay && !lbOverlay.classList.contains('hidden')) {
+          renderLightboxStage();
+        }
+        showToast(`PDF Loaded (${total} pages) · 已载入 PDF（共 ${total} 页）`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'PDF Error · 解析失败，使用内置视觉';
+      }
+    }
+
+    // 尝试自动加载同目录 PDF（若存在则自动替换，不存在则静默走内置视觉）
+    async function tryAutoLoadCompanionPdf() {
+      const candidateNames = [
+        './李辰个人作品集网站.pdf',
+        './portfolio.pdf'
+      ];
+      for (const url of candidateNames) {
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) continue;
+          const buf = await resp.arrayBuffer();
+          if (buf && buf.byteLength > 100) {
+            await ingestPdfArrayBuffer(buf, 'Auto · 自动匹配');
+            return;
+          }
+        } catch (e) {
+          // 忽略缺失文件或跨域限制，保持内置视觉正常显示
+        }
+      }
+    }
+
+    // =========================================================================
+    // 生成每个页面的视觉内容（优先使用已导入的 PDF 高清页，否则使用矢量构图）
+    // =========================================================================
+    function buildPlateArtworkSvg(pageNum, titleText, subtitleText, swatches) {
+      const paletteSets = [
+        { bg: '#18294B', accent: '#FF6B5B', sub: '#F4EDE0' },
+        { bg: '#1F345E', accent: '#E8A87C', sub: '#F4EDE0' },
+        { bg: '#14213D', accent: '#85CDCA', sub: '#F4EDE0' },
+        { bg: '#222F4A', accent: '#F4EDE0', sub: '#FF6B5B' }
+      ];
+      const theme = paletteSets[(pageNum - 1) % paletteSets.length];
+      const safeTitle = String(titleText || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 42);
+      const safeSub = String(subtitleText || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').slice(0, 46);
+
+      const swatchBars = Array.isArray(swatches) && swatches.length
+        ? swatches.map((hex, idx) => `<rect x="${28 + idx * 34}" y="224" width="26" height="12" rx="3" fill="${hex}" />`).join('')
+        : `
+          <rect x="28" y="226" width="88" height="4" rx="2" fill="${theme.accent}" fill-opacity="0.7" />
+          <rect x="124" y="226" width="54" height="4" rx="2" fill="${theme.sub}" fill-opacity="0.25" />
+        `;
+
+      return `
+        <svg viewBox="0 0 400 260" class="w-full h-full object-contain" role="img" aria-label="Plate ${pageNum} Visual">
+          <rect width="400" height="260" fill="${theme.bg}" />
+          <circle cx="332" cy="64" r="46" fill="${theme.accent}" fill-opacity="0.18" />
+          <rect x="28" y="24" width="344" height="1" fill="${theme.sub}" fill-opacity="0.16" />
+          <text x="28" y="46" fill="${theme.accent}" font-size="10" letter-spacing="2.5" font-family="Inter, sans-serif">PLATE ${String(pageNum).padStart(2, '0')} / 45</text>
+          <text x="372" y="46" text-anchor="end" fill="${theme.sub}" fill-opacity="0.55" font-size="10" letter-spacing="2" font-family="Inter, sans-serif">VISUAL ARCHIVE</text>
+          <text x="28" y="112" fill="${theme.sub}" font-size="22" font-weight="600" font-family="Cormorant Garamond, Georgia, serif">${safeTitle}</text>
+          <text x="28" y="144" fill="${theme.sub}" fill-opacity="0.78" font-size="12" font-family="Noto Sans SC, sans-serif">${safeSub}</text>
+          <line x1="28" y1="208" x2="372" y2="208" stroke="${theme.sub}" stroke-opacity="0.14" />
+          ${swatchBars}
+          <text x="372" y="234" text-anchor="end" fill="${theme.sub}" fill-opacity="0.5" font-size="10" letter-spacing="2" font-family="Inter, sans-serif">LI CHEN</text>
+        </svg>
+      `;
+    }
+
+    function renderPageVisualHtml(pageNum, titleText, subtitleText, swatches, imgClass = 'w-full h-full object-contain') {
+      if (renderedPdfPages[pageNum]) {
+        const altText = `第 ${pageNum} 页：${titleText || ''}`.replace(/"/g, '&quot;');
+        return `<img src="${renderedPdfPages[pageNum]}" alt="${altText}" class="${imgClass}" />`;
+      }
+      return buildPlateArtworkSvg(pageNum, titleText, subtitleText, swatches);
+    }
+
+    // =========================================================================
+    // 1. 渲染九大项目索引目录
+    // =========================================================================
+    function renderWorksIndex() {
+      const grid = document.getElementById('worksIndexGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PROJECTS_DATA.map((p) => {
+        const count = p.pageRange[1] - p.pageRange[0] + 1;
+        const thumbVisual = renderPageVisualHtml(p.pageRange[0], p.enTitle, p.cnTitle, null, 'w-full h-full object-contain');
+        return `
+          <a href="#${p.slug}" class="group block rounded-2xl border rule-cream bg-white/[0.03] hover:bg-white/[0.07] hover:border-coral/80 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
+            <div class="flex items-center justify-between text-xs tracking-[0.2em] uppercase text-cream/60 mb-4">
+              <span class="font-serif text-xl text-coral font-semibold">${p.num}</span>
+              <span>P.${String(p.pageRange[0]).padStart(2, '0')}–${String(p.pageRange[1]).padStart(2, '0')} · ${count} PLATES</span>
+            </div>
+
+            <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#18294B] mb-5 border border-cream/20 flex items-center justify-center">
+              ${thumbVisual}
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-cnsans text-sm sm:text-base font-medium text-cream leading-snug line-clamp-2">
+                ${p.cnTitle}
+              </h3>
+              <span class="text-coral text-sm shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 2. 渲染九大项目详情章节 + 三座 16:9 酒红丝绒剧场
+    // =========================================================================
+    function renderProjectShowcases() {
+      const container = document.getElementById('projectShowcases');
+      if (!container) return;
+
+      const theatersByAfterProject = {};
+      THEATER_CONFIGS.forEach(t => {
+        theatersByAfterProject[t.afterProject] = t;
+      });
+
+      const htmlChunks = PROJECTS_DATA.map((p) => {
+        const galleryCards = p.pages.map(pg => {
+          const plateVisual = renderPageVisualHtml(pg.page, pg.title, pg.caption, pg.swatches, 'w-full h-full object-contain');
+          return `
+            <button type="button" onclick="openLightbox(${pg.page})" aria-label="放大查看第 ${pg.page} 页：${pg.title}" class="group text-left rounded-2xl border rule-navy bg-white/75 hover:bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] tracking-[0.2em] uppercase text-navy/55 border-b rule-navy pb-3 mb-4">
+                  <span>${p.enTitle}</span>
+                  <span class="font-semibold text-coral">PLATE ${String(pg.page).padStart(2, '0')} / 45</span>
+                </div>
+
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#18294B] mb-4 flex items-center justify-center border border-navy/15">
+                  ${plateVisual}
+                </div>
+
+                <h4 class="font-serif text-lg sm:text-xl font-semibold text-navy leading-snug mb-1.5">
+                  ${pg.title}
+                </h4>
+                <p class="font-cnsans text-xs sm:text-sm text-navy/80 leading-relaxed">
+                  ${pg.caption}
+                </p>
+              </div>
+
+              ${pg.swatches ? `
+                <div class="flex items-center gap-2 pt-4 mt-4 border-t rule-navy">
+                  ${pg.swatches.map(hex => `<span class="w-4 h-4 rounded-full border border-navy/20" style="background:${hex}" title="${hex}"></span>`).join('')}
+                </div>
+              ` : ''}
+            </button>
+          `;
+        }).join('');
+
+        const theaterAfter = theatersByAfterProject[p.num]
+          ? buildVelvetTheaterHtml(theatersByAfterProject[p.num])
+          : '';
+
+        return `
+          <article id="${p.slug}" class="scroll-mt-20">
+            <!-- 深海军蓝电影感章节序幕 -->
+            <div class="bg-navy text-cream film-grain py-16 sm:py-24 px-5 sm:px-10 lg:px-16 border-t rule-cream">
+              <div class="max-w-7xl mx-auto reveal">
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs tracking-[0.22em] uppercase text-cream/60 border-b rule-cream pb-5 mb-8">
+                  <span>CHAPTER ${p.num} / 09 · ${p.category}</span>
+                  <span>PLATES ${String(p.pageRange[0]).padStart(2, '0')} – ${String(p.pageRange[1]).padStart(2, '0')}</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                  <div class="lg:col-span-7 space-y-3">
+                    <span class="font-serif text-5xl sm:text-6xl text-coral font-semibold block leading-none">${p.num}</span>
+                    <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-cream leading-tight">${p.enTitle}</h2>
+                    <p class="font-cnsans text-base sm:text-xl text-cream/85">${p.cnTitle}</p>
+                  </div>
+                  <div class="lg:col-span-5">
+                    <p class="font-cnsans text-sm sm:text-base text-cream/75 leading-relaxed">${p.summary}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 奶油白编辑式详情与独立画廊 -->
+            <div class="bg-cream text-navy py-16 sm:py-24 px-5 sm:px-10 lg:px-16 border-t rule-navy">
+              <div class="max-w-7xl mx-auto space-y-12 reveal">
+                ${p.editorialHtml}
+
+                <div>
+                  <div class="flex flex-wrap items-end justify-between gap-3 border-b rule-navy pb-4 mb-6">
+                    <div>
+                      <p class="text-xs tracking-[0.2em] uppercase text-coral">PROJECT GALLERY · 项目画廊</p>
+                      <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy">Plates ${p.pageRange[0]}–${p.pageRange[1]}</h3>
+                    </div>
+                    <p class="text-xs text-navy/65">Click any plate for Lightbox · 点击画板全屏无裁切浏览（支持 ← → 与 ESC）</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${galleryCards}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            ${theaterAfter}
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = htmlChunks;
+    }
+
+    // =========================================================================
+    // 3. 构建 16:9 酒红丝绒剧场（仅限视频容器内部开合）
+    // =========================================================================
+    function buildVelvetTheaterHtml(cfg) {
+      return `
+        <section id="${cfg.id}" aria-label="${cfg.label} Theater" class="bg-navy text-cream film-grain py-16 sm:py-24 px-5 sm:px-10 lg:px-16 border-t rule-cream">
+          <div class="max-w-5xl mx-auto reveal">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+              <div>
+                <p class="text-xs tracking-[0.24em] uppercase text-[#B99A65] font-medium">${cfg.label} · VELVET SCREENING ROOM · 丝绒放映厅</p>
+                <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-cream mt-1">${cfg.enTitle}</h3>
+                <p class="font-cnsans text-xs sm:text-sm text-cream/75 mt-1">${cfg.cnTitle}</p>
+              </div>
+
+              <button id="btn-${cfg.id}" type="button" onclick="toggleTheaterCurtain('${cfg.id}')" class="px-5 py-2.5 rounded-full border border-[#B99A65] bg-[#681F2B] text-cream hover:bg-[#B99A65] hover:text-navy text-xs font-semibold tracking-[0.16em] uppercase transition-colors shadow-lg">
+                Open the Curtain · 拉开幕布
+              </button>
+            </div>
+
+            <!-- 16:9 视频舞台（酒红丝绒幕布与哑光金边框严格限定在容器内部） -->
+            <div id="stage-${cfg.id}" class="theater-stage relative w-full aspect-video rounded-2xl overflow-hidden border-2 border-[#B99A65]/80 bg-black shadow-2xl">
+              <div id="yt-player-${cfg.id}" class="w-full h-full"></div>
+
+              <!-- 左侧丝绒幕布 -->
+              <div class="velvet-curtain curtain-left absolute inset-y-0 left-0 w-1/2 z-10 flex items-center justify-end pr-3 border-r border-[#B99A65]/40 pointer-events-none">
+                <span class="w-1 h-16 rounded-full bg-[#B99A65]/45"></span>
+              </div>
+
+              <!-- 右侧丝绒幕布 -->
+              <div class="velvet-curtain curtain-right absolute inset-y-0 right-0 w-1/2 z-10 flex items-center justify-start pl-3 border-l border-[#B99A65]/40 pointer-events-none">
+                <span class="w-1 h-16 rounded-full bg-[#B99A65]/45"></span>
+              </div>
+
+              <!-- 顶部剧场帷幔提示（幕布闭合时显示） -->
+              <div id="overlay-${cfg.id}" class="curtain-valance absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-t from-black/75 via-transparent to-black/45 transition-all duration-700">
+                <span class="text-[11px] tracking-[0.26em] uppercase text-[#B99A65] mb-2">${cfg.label} · 16:9 CINEMA</span>
+                <p class="font-serif text-2xl sm:text-4xl text-cream font-semibold mb-4">${cfg.cnTitle}</p>
+                <button type="button" onclick="toggleTheaterCurtain('${cfg.id}')" class="px-6 py-3 rounded-full bg-[#B99A65] text-navy hover:bg-cream text-xs font-semibold tracking-[0.18em] uppercase transition-colors shadow-xl">
+                  Open the Curtain · 拉开幕布
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 4. YouTube IFrame 播放器与幕布开关联动
+    // =========================================================================
+    const ytPlayers = {};
+    const theaterOpenState = {};
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!Array.isArray(window.THEATER_CONFIGS) && typeof THEATER_CONFIGS === 'undefined') return;
+      const list = Array.isArray(THEATER_CONFIGS) ? THEATER_CONFIGS : [];
+      list.forEach((cfg) => {
+        const targetEl = document.getElementById(`yt-player-${cfg.id}`);
+        if (!targetEl || typeof YT === 'undefined' || typeof YT.Player !== 'function') return;
+        ytPlayers[cfg.id] = new YT.Player(`yt-player-${cfg.id}`, {
+          videoId: cfg.videoId,
+          width: '100%',
+          height: '100%',
+          playerVars: {
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1
+          }
+        });
+      });
+    };
+
+    function toggleTheaterCurtain(theaterId) {
+      const stage = document.getElementById(`stage-${theaterId}`);
+      const mainBtn = document.getElementById(`btn-${theaterId}`);
+      const overlay = document.getElementById(`overlay-${theaterId}`);
+      if (!stage) return;
+
+      const currentlyOpen = Boolean(theaterOpenState[theaterId]);
+      const nextOpen = !currentlyOpen;
+      theaterOpenState[theaterId] = nextOpen;
+
+      if (nextOpen) {
+        stage.classList.add('is-open');
+        if (overlay) overlay.classList.add('pointer-events-none', 'opacity-0');
+        if (mainBtn) mainBtn.textContent = 'Close the Curtain · 合拢幕布';
+
+        const player = ytPlayers[theaterId];
+        if (player && typeof player.playVideo === 'function') {
+          player.playVideo();
+        }
+      } else {
+        const player = ytPlayers[theaterId];
+        if (player && typeof player.pauseVideo === 'function') {
+          player.pauseVideo();
+        }
+        stage.classList.remove('is-open');
+        if (overlay) overlay.classList.remove('pointer-events-none', 'opacity-0');
+        if (mainBtn) mainBtn.textContent = 'Open the Curtain · 拉开幕布';
+      }
+    }
+
+    // =========================================================================
+    // 5. 全屏无裁切 LIGHTBOX（支持左右切换、键盘方向键、ESC 与触摸滑动）
+    // =========================================================================
+    function openLightbox(pageNum) {
+      activeLightboxPage = Math.max(1, Math.min(45, pageNum));
+      const overlay = document.getElementById('lightboxOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => overlay.classList.remove('opacity-0'));
+      document.body.style.overflow = 'hidden';
+      renderLightboxStage();
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById('lightboxOverlay');
+      if (!overlay) return;
+      overlay.classList.add('opacity-0');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 250);
+    }
+
+    function stepLightbox(dir) {
+      let next = activeLightboxPage + dir;
+      if (next < 1) next = 45;
+      if (next > 45) next = 1;
+      openLightbox(next);
+    }
+
+    function renderLightboxStage() {
+      const info = PAGE_ARCHIVE[activeLightboxPage] || {
+        page: activeLightboxPage,
+        proj: 'ARCHIVE',
+        title: `Plate ${activeLightboxPage}`,
+        caption: ''
+      };
+
+      const projTag = document.getElementById('lbProjTag');
+      const heading = document.getElementById('lbSlideHeading');
+      const counter = document.getElementById('lbPageCounter');
+      const caption = document.getElementById('lbSlideCaption');
+      const viewport = document.getElementById('lbViewport');
+      if (!viewport) return;
+      const detailVisual = renderPageVisualHtml(
+        activeLightboxPage,
+        info.title,
+        info.caption,
+        info.swatches,
+        'w-full h-full object-contain'
+      );
+
+      viewport.innerHTML = `
+        <div class="w-full max-w-4xl rounded-2xl bg-cream text-navy p-5 sm:p-8 shadow-2xl border border-cream/30">
+          <div class="flex items-center justify-between text-xs tracking-[0.2em] uppercase text-navy/60 border-b rule-navy pb-3 mb-5">
+            <span>${info.proj}</span>
+            <span class="font-semibold text-coral">PLATE ${String(activeLightboxPage).padStart(2, '0')} / 45</span>
+          </div>
+
+          <div class="aspect-[4/3] max-h-[56vh] w-full rounded-xl overflow-hidden bg-[#18294B] flex items-center justify-center mb-5 border border-navy/15">
+            ${detailVisual}
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-serif text-2xl sm:text-4xl font-semibold text-navy leading-tight">${info.title}</h4>
+            <p class="font-cnsans text-xs sm:text-base text-navy/85 leading-relaxed">${info.caption}</p>
+            ${info.swatches ? `
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                ${info.swatches.map(hex => `
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border rule-navy bg-white/80 text-xs font-mono">
+                    <span class="w-3 h-3 rounded-full border border-navy/20" style="background:${hex}"></span>
+                    ${hex}
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 交互辅助：复制微信、返回顶部、导航高亮、键盘与滑动手势
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }, 2400);
+    }
+
+    function copyWechat() {
+      const wechatId = 'FCWR18251819760';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(wechatId).then(() => {
+          showToast(`Copied WeChat · 已复制微信号：${wechatId}`);
+        }).catch(() => fallbackCopy(wechatId));
+      } else {
+        fallbackCopy(wechatId);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied WeChat · 已复制微信号：${text}`);
+      } catch (e) {
+        showToast(`WeChat · 微信号：${text}`);
+      }
+      document.body.removeChild(input);
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWorksIndex();
+      renderProjectShowcases();
+      syncStaticPlatesWithPdf();
+
+      // 监听右下角“导入 PDF”按钮
+      const pdfInput = document.getElementById('pdfFileInput');
+      if (pdfInput) {
+        pdfInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const buf = await file.arrayBuffer();
+          await ingestPdfArrayBuffer(buf, file.name);
+        });
+      }
+
+      // 尝试自动加载同目录 PDF
+      tryAutoLoadCompanionPdf();
+
+      // 滚动显现观察器（支持 IntersectionObserver，并在不可用或未触发时保证可见）
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.02, rootMargin: '80px 0px' });
+
+        revealEls.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 120) {
+            el.classList.add('visible');
+          } else {
+            el.classList.add('reveal-pending');
+            observer.observe(el);
+          }
+        });
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      // 导航当前章节状态与视差微动
+      const navPills = document.querySelectorAll('.nav-pill');
+      const sections = ['hero', 'about', 'works', 'contact']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+      const parallaxBg = document.getElementById('heroParallaxBg');
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        if (parallaxBg && scrollY < window.innerHeight * 1.2) {
+          parallaxBg.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
+        }
+
+        let currentId = 'hero';
+        sections.forEach(sec => {
+          if (scrollY + 180 >= sec.offsetTop) {
+            currentId = sec.id;
+          }
+        });
+
+        navPills.forEach(pill => {
+          pill.classList.toggle('is-active', pill.dataset.nav === currentId);
+        });
+      }, { passive: true });
+
+      // 键盘快捷键（左右切换、ESC 关闭 Lightbox）
+      document.addEventListener('keydown', (e) => {
+        const overlay = document.getElementById('lightboxOverlay');
+        if (!overlay || overlay.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      // 点击遮罩空白处关闭 Lightbox
+      const lbOverlay = document.getElementById('lightboxOverlay');
+      if (lbOverlay) {
+        lbOverlay.addEventListener('click', (e) => {
+          if (e.target === lbOverlay) closeLightbox();
+        });
+      }
+
+      // 移动端触摸滑动切页
+      const swipeStage = document.getElementById('lbSwipeStage');
+      let touchStartX = 0;
+      if (swipeStage) {
+        swipeStage.addEventListener('touchstart', (e) => {
+          if (e.changedTouches && e.changedTouches[0]) {
+            touchStartX = e.changedTouches[0].screenX;
+          }
+        }, { passive: true });
+
+        swipeStage.addEventListener('touchend', (e) => {
+          if (e.changedTouches && e.changedTouches[0]) {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 45) {
+              stepLightbox(dx < 0 ? 1 : -1);
+            }
+          }
+        }, { passive: true });
+      }
+    });
+  </script>
+</body>
+</html>
