@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LI CHEN · 李辰个人作品集网站</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F4EDE0',
+            creamDark: '#E6DCC8',
+            navy: '#18294B',
+            navyDeep: '#101D36',
+            velvet: '#6E1622',
+            velvetDark: '#470B13',
+            gold: '#D8B467'
+          },
+          fontFamily: {
+            serifEn: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            serifZh: ['"Noto Serif SC"', 'serif'],
+            sansUi: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4EDE0;
+      color: #18294B;
+      font-family: 'Plus Jakarta Sans', 'Noto Serif SC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 酒红丝绒剧场幕布样式 */
+    .velvet-stage {
+      background: radial-gradient(circle at 50% 25%, #2b1820 0%, #110c12 75%);
+      box-shadow: 0 24px 60px rgba(16, 29, 54, 0.28);
+    }
+
+    .curtain-panel {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #4b0b14 0px,
+          #7a1826 11px,
+          #3d070e 22px,
+          #8c1d2d 33px
+        );
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.65);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+    }
+
+    .curtain-left {
+      transform-origin: left center;
+    }
+
+    .curtain-right {
+      transform-origin: right center;
+    }
+
+    .theater-open .curtain-left {
+      transform: translateX(-96%);
+    }
+
+    .theater-open .curtain-right {
+      transform: translateX(96%);
+    }
+
+    .velvet-valance {
+      background: linear-gradient(180deg, #5e0e19 0%, #37060c 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 25;
+    }
+
+    /* 长图滚动条轻微美化 */
+    .strip-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .strip-scroll::-webkit-scrollbar-thumb {
+      background: rgba(216, 180, 103, 0.55);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy antialiased selection:bg-navy selection:text-cream">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-navy/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-baseline gap-2.5 shrink-0">
+        <span class="font-serifEn text-2xl sm:text-3xl font-bold tracking-wider text-navy">LI CHEN</span>
+        <span class="font-serifZh text-xs sm:text-sm text-navy/75">李辰作品集</span>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium">
+        <a href="#about" class="hover:text-velvet transition-colors">关于我 · About</a>
+        <a href="#works" class="hover:text-velvet transition-colors">精选项目 · Works</a>
+        <a href="#contact" class="hover:text-velvet transition-colors">联系 · Contact</a>
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-full border border-navy/25 bg-white/70 hover:bg-navy hover:text-cream transition-colors text-xs"
+        >
+          EN / 中
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 首屏 -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-xs uppercase tracking-[0.22em] text-velvet font-semibold">
+            PORTFOLIO · CREATIVE PLANNING &amp; AIGC VISUAL STORYTELLING
+          </p>
+          <h1 class="font-serifEn text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02] text-navy">
+            Hi, I’m Li Chen.
+            <span class="block font-serifZh text-2xl sm:text-3xl font-semibold mt-3 text-navy/90">
+              嗨大家好，我是李辰
+            </span>
+          </h1>
+          <p class="text-sm sm:text-base leading-relaxed text-navy/85 max-w-2xl">
+            一名专注于创意策划、品牌叙事、整合营销传播与 AIGC 影像表达的传媒专业学生。作品集涵盖品牌策略与 AI 广告、媒体传播研究、演播室节目制作与导演美学分析。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#works"
+              class="px-5 py-2.5 rounded-full bg-navy text-cream text-sm font-medium hover:bg-velvet transition-colors"
+            >
+              浏览全部 9 个项目 · Explore Works
+            </a>
+            <a
+              href="#theater-01"
+              class="px-5 py-2.5 rounded-full border border-navy/25 bg-white/75 text-navy text-sm font-medium hover:border-velvet hover:text-velvet transition-colors"
+            >
+              观看影像剧场 · Watch Films
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div
+            class="rounded-2xl overflow-hidden border border-navy/15 bg-navyDeep shadow-xl cursor-pointer group"
+            onclick="openLightbox(0)"
+            title="点击放大查看视觉画板"
+          >
+            <div class="aspect-[3/4] max-h-[440px] w-full overflow-y-auto strip-scroll" id="heroPlateMount"></div>
+            <div class="px-4 py-3 bg-creamDark/80 border-t border-navy/10 flex items-center justify-between text-xs text-navy/80">
+              <span>长图画板支持上下滑动 · 点击可放大查看</span>
+              <span class="font-semibold text-velvet group-hover:underline">放大 →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / WHO I AM 关于我 -->
+    <section id="about" class="bg-creamDark/55 border-y border-navy/10 py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="text-xs font-bold tracking-[0.2em] text-velvet uppercase">01 / WHO I AM</span>
+            <h2 class="font-serifZh text-3xl sm:text-4xl font-bold text-navy">关于我</h2>
+            <p class="font-serifEn italic text-xl text-navy/75">
+              Creative Planning, Narrative &amp; Emerging Visual Media
+            </p>
+          </div>
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-navy/90">
+            <p>
+              我是一名专注于创意策划的传媒专业学生，关注叙事表达、视觉传播与新兴技术。探索品牌传播、影视创作与 AIGC 的结合，将创意转化为具有感染力的视觉体验。
+            </p>
+            <blockquote class="pl-4 border-l-2 border-velvet font-serifZh italic text-navy/85">
+              “创意不仅在于创造不同的视觉形式，更在于赋予想法真正的意义。” — Creativity is not just about making things look different, but making ideas mean something.
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-xl bg-white/80 border border-navy/10">
+            <div class="text-xs font-bold text-velvet mb-1">01 · STRATEGY</div>
+            <h3 class="font-bold text-base mb-1">创意策划与品牌策略</h3>
+            <p class="text-xs text-navy/75 leading-relaxed">品牌基因梳理、竞品差异化定位、STP 市场切入与叙事框架搭建。</p>
+          </div>
+          <div class="p-5 rounded-xl bg-white/80 border border-navy/10">
+            <div class="text-xs font-bold text-velvet mb-1">02 · STORYTELLING</div>
+            <h3 class="font-bold text-base mb-1">视觉叙事与影视表达</h3>
+            <p class="text-xs text-navy/75 leading-relaxed">分镜节奏、符号隐喻解析、纪录短片故事开发与演播室出镜主持。</p>
+          </div>
+          <div class="p-5 rounded-xl bg-white/80 border border-navy/10">
+            <div class="text-xs font-bold text-velvet mb-1">03 · IMC &amp; PR</div>
+            <h3 class="font-bold text-base mb-1">整合营销与传播策划</h3>
+            <p class="text-xs text-navy/75 leading-relaxed">ZMET 隐喻洞察、SMART 目标设定、全渠道触点协同与危机公关响应。</p>
+          </div>
+          <div class="p-5 rounded-xl bg-white/80 border border-navy/10">
+            <div class="text-xs font-bold text-velvet mb-1">04 · AIGC</div>
+            <h3 class="font-bold text-base mb-1">AI 视觉与视频创作</h3>
+            <p class="text-xs text-navy/75 leading-relaxed">水墨国风与商业短片提示词体系、角色与场景一致性控制及剪辑成片。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SELECTED WORKS 精选项目目录与详情 -->
+    <section id="works" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] text-velvet uppercase">02 / SELECTED WORKS · 09 PROJECTS</span>
+          <h2 class="font-serifZh text-3xl sm:text-4xl font-bold text-navy mt-1">精选项目索引与展板</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-navy/70">
+          图片读取自同级 <code class="px-1.5 py-0.5 rounded bg-creamDark text-navy">./images126/</code> 文件夹；点击任意长图可全屏放大阅览。
+        </p>
+      </div>
+
+      <!-- 9 个项目快捷索引卡片 -->
+      <div id="projectIndexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- 9 个项目详细展开区（含 3 座酒红丝绒 YouTube 剧场） -->
+      <div id="projectsDetailContainer" class="space-y-16 pt-4"></div>
+    </section>
+
+    <!-- 03 / CONTACT 联系方式 -->
+    <section id="contact" class="bg-navy text-cream py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <span class="text-xs font-bold tracking-[0.22em] text-gold uppercase">03 / GET IN TOUCH</span>
+            <h2 class="font-serifZh text-3xl sm:text-4xl font-bold">与我联系 · Contact Li Chen</h2>
+            <p class="text-sm text-cream/80 leading-relaxed">
+              欢迎招生官、导师与创作伙伴交流作品集细节、项目策划思路或影视/AIGC 合作。
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3 text-sm">
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-gold">邮箱 · Email</div>
+                <div id="contactEmail" class="font-medium mt-0.5">applicationlichen@163.com</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyContactText('applicationlichen@163.com', '邮箱已复制')"
+                class="px-3 py-1.5 rounded-lg bg-gold text-navyDeep font-semibold text-xs hover:bg-cream transition-colors shrink-0"
+              >
+                复制
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-gold">电话 · Phone</div>
+                <div class="font-medium mt-0.5">18251819760</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyContactText('18251819760', '电话已复制')"
+                class="px-3 py-1.5 rounded-lg bg-gold text-navyDeep font-semibold text-xs hover:bg-cream transition-colors shrink-0"
+              >
+                复制
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-gold">微信 · WeChat</div>
+                <div class="font-medium mt-0.5">FCWR18251819760</div>
+              </div>
+              <button
+                type="button"
+                onclick="copyContactText('FCWR18251819760', '微信号已复制')"
+                class="px-3 py-1.5 rounded-lg bg-gold text-navyDeep font-semibold text-xs hover:bg-cream transition-colors shrink-0"
+              >
+                复制
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navyDeep text-cream/70 text-xs py-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>LI CHEN · PORTFOLIO · 李辰个人作品集</span>
+      <span>No PDF Upload Required · YouTube Theater Ready</span>
+    </div>
+  </footer>
+
+  <!-- 轻提示 Toast -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-navyDeep text-cream text-xs sm:text-sm border border-gold/40 shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- Lightbox 高清看图弹窗 -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6"
+    onclick="handleLightboxBackdropClick(event)"
+  >
+    <div class="relative w-full max-w-4xl rounded-2xl bg-cream text-navy overflow-hidden shadow-2xl border border-gold/30">
+      <div class="px-4 sm:px-6 py-3.5 bg-navy text-cream flex items-center justify-between gap-3">
+        <div id="lbTitle" class="font-serifZh font-bold text-sm sm:text-base truncate">画板预览</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="stepLightbox(-1)"
+            class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs"
+          >
+            ← 上一张
+          </button>
+          <button
+            type="button"
+            onclick="stepLightbox(1)"
+            class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs"
+          >
+            下一张 →
+          </button>
+          <button
+            type="button"
+            onclick="closeLightbox()"
+            class="px-3 py-1 rounded-lg bg-velvet hover:bg-velvetDark text-xs font-semibold"
+          >
+            关闭 ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="lbSwipeStage" class="p-4 sm:p-6 max-h-[76vh] overflow-y-auto strip-scroll bg-navyDeep/95">
+        <div id="lbVisualMount" class="w-full min-h-[320px] flex items-center justify-center"></div>
+        <p id="lbCaption" class="mt-4 text-xs sm:text-sm text-cream/85 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. 静态长图目录约定（已对齐你截图中的真实文件夹名：images126）
+    // =========================================================================
+    const TOTAL_PLATES = 33;
+    const IMAGE_FOLDER = './images126';
+    const IMAGE_EXT = 'jpg';
+
+    // 显式映射你 images126 文件夹里的 9 张真实长图文件名
+    const CUSTOM_PLATE_FILES = {
+      3: 'yulishanren_00.jpg',
+      4: 'yulishanren_00.jpg',
+      5: 'yulishanren_00.jpg',
+      6: 'yulishanren_01.jpg',
+      8: 'yulishanren_01.jpg',
+      12: '2008年北京奥运会NBI_01.jpg',
+      13: '2008年北京奥运会NBI_01.jpg',
+      14: '2008年北京奥运会NBI_01.jpg',
+      15: 'muji imc_00.jpg',
+      16: 'muji imc_01.jpg',
+      17: 'muji imc_01.jpg',
+      23: 'A4_00.jpg',
+      24: 'A4_00.jpg',
+      25: '英语课出版_00.jpg',
+      28: '英语课出版_01.jpg',
+      32: '3 Erlin Hope_00.jpg',
+      33: '3 Erlin Hope_00.jpg'
+    };
+
+    function getPlateImageUrl(pageNum) {
+      const fileName = CUSTOM_PLATE_FILES[pageNum]
+        ? CUSTOM_PLATE_FILES[pageNum]
+        : `page-${String(pageNum).padStart(2, '0')}.${IMAGE_EXT}`;
+      return `${IMAGE_FOLDER}/${encodeURIComponent(fileName)}`;
+    }
+
+    // =========================================================================
+    // 1. 三座酒红丝绒剧场配置（已接入你提供的 YouTube 视频）
+    // =========================================================================
+    const THEATER_CONFIGS = [
+      {
+        id: 'theater-01',
+        afterProject: '01',
+        videoId: 'xLZUCBcpY5g',
+        watchUrl: 'https://youtu.be/xLZUCBcpY5g',
+        titleZh: '予里山人《寻香记》AIGC 品牌形象片',
+        titleEn: 'Yulishanren — In Search of Fragrance (AIGC Film)',
+        descZh: '翻山寻香，见自己：以东方道家“和合”哲思与水墨写意构图呈现的香氛概念影像。'
+      },
+      {
+        id: 'theater-02',
+        afterProject: '02',
+        videoId: 'GZQjuaC3Umg',
+        watchUrl: 'https://youtu.be/GZQjuaC3Umg?si=Z4fNyY1_RTKjXK9O',
+        titleZh: '健力宝《尽兴，去更远的地方》AIGC 品牌 TVC',
+        titleEn: 'Jianlibao — Go Further, Enjoy Every Moment (AIGC TVC)',
+        descZh: '以“气泡唤醒记忆”串联训练场、童年足球与村超梦想的成长叙事短片。'
+      },
+      {
+        id: 'theater-08',
+        afterProject: '08',
+        videoId: '1oc8pWNlNDo',
+        watchUrl: 'https://youtu.be/1oc8pWNlNDo?si=nqQ-cE4apv3uVfPQ',
+        titleZh: '《魔法之夜》哈利·波特主题演播室节目',
+        titleEn: 'The Wizards Tonight Show — Studio Production',
+        descZh: '融合嘉宾访谈、主持互动与主题礼物开箱的演播室节目录像片段。'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 9 个完整作品集项目数据（已剔除纯文字先导页，对齐视觉画板编号）
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        num: '01',
+        titleZh: '予里山人：东方香氛品牌策划与 AIGC 品牌形象片《寻香记》',
+        titleEn: 'YULISHANREN: ORIENTAL SCENT BRANDING & AIGC FILM – IN SEARCH OF FRAGRANCE',
+        tag: 'Brand Strategy & AIGC Film',
+        summaryZh: '以东方香文化与道家“和合”理念为出发点，围绕天然香氛品牌“予里山人”开展品牌基因、PEST/SWOT/STP 定位、色彩系统与《寻香记》AIGC 形象片策划。',
+        summaryEn: 'Rooted in Eastern incense culture and Daoist harmony, developing brand strategy, positioning, visual identity, and the AIGC film In Search of Fragrance.',
+        swatches: ['#4A6B82', '#5F7D5A', '#3B281E'],
+        pages: [
+          { page: 3, title: 'Brand Positioning & Daoist Aesthetics · 品牌定位与理念', caption: '“向心而行，自由自在”与“山人和合，自然之道”品牌基石', swatches: ['#4A6B82', '#3B281E', '#D8B467'] },
+          { page: 4, title: 'Market Analysis & Creative Concept · 市场洞察与《寻香记》', caption: '品牌价值金字塔、竞品差异化矩阵、PEST/SWOT/STP 与“翻山寻香，见自己”叙事结构', swatches: ['#5F7D5A', '#18294B', '#E6DCC8'] },
+          { page: 5, title: 'Visual System & Character Design · 视觉铁律与人物设定', caption: '构图铁律、潘通色卡体系、四款角色设定与创意亮点', swatches: ['#5C809C', '#6E8B63', '#4A3525'] },
+          { page: 6, title: 'Four Scents, Calendar & Lib TV Workflow · 四重香型与制作排期', caption: '生→悟→行→见四字连珠、落款尾帧、Lib TV 节点与制作日程', swatches: ['#3B281E', '#6E8B63', '#F4EDE0'] }
+        ]
+      },
+      {
+        num: '02',
+        titleZh: '健力宝：《尽兴，去更远的地方》AIGC 品牌 TVC 与 IP 设计',
+        titleEn: 'JIANLIBAO: GO FURTHER, ENJOY EVERY MOMENT – AIGC BRAND COMMERCIAL & IP DESIGN',
+        tag: 'Commercial TVC & IP Design',
+        summaryZh: '围绕“尽兴劲爽，中国健力宝”主张策划 30–45 秒 AIGC 品牌 TVC，以“气泡唤醒记忆”串联训练场、童年足球与村超赛事，并延展健小宝 IP 场景形象。',
+        summaryEn: 'A 30-45s AIGC brand commercial concept using bubbles as an emotional transition across training, childhood memories, and grassroots football, paired with Jian Xiaobao IP extensions.',
+        swatches: ['#F48C06', '#D00000', '#18294B'],
+        pages: [
+          { page: 7, title: 'Bubble Awakening · 气泡唤醒记忆', caption: '“我总觉得……”绿茵场开篇与情绪转场视觉', swatches: ['#F48C06', '#FFBA08', '#18294B'] },
+          { page: 8, title: 'Insight & Narrative Arc · 核心洞察与叙事', caption: '“训练—启蒙—梦想实现”成长叙事与核心洞察拆解', swatches: ['#D00000', '#F48C06', '#F4EDE0'] },
+          { page: 9, title: 'Jian Xiaobao IP Extension · 健小宝 IP 延展', caption: '陪伴版、乡土版与冠军版三大情境化 IP 角色延展', swatches: ['#E85D04', '#2A9D8F', '#18294B'] }
+        ]
+      },
+      {
+        num: '03',
+        titleZh: 'NBI 悖论与 2008 北京奥运会全球传播策略研究',
+        titleEn: 'THE NBI PARADOX AND THE GLOBAL COMMUNICATION OF THE BEIJING 2008 OLYMPIC GAMES',
+        tag: 'Media & Nation Branding Research',
+        summaryZh: '探讨大型国际赛事带来的全球媒体关注为何未必直接转化为长期国家品牌认同，从理念、文化符号“双重编码”、技术通道与传播网络四个维度剖析北京奥运传播。',
+        summaryEn: 'Examines why global media visibility does not automatically translate into long-term national brand trust, analyzing communication concepts, dual-coded symbols, media tech, and global reach.',
+        swatches: ['#C8102E', '#D8B467', '#18294B'],
+        pages: [
+          { page: 12, title: 'Attention vs. Trust · 关注度与信任度悖论', caption: '45 亿观众、NBI 榜首关注度与排名第 56 位的对比分析', swatches: ['#C8102E', '#D8B467', '#18294B'] },
+          { page: 13, title: 'Dual Coding & Media Tech · 符号双重编码与技术突破', caption: '中国印、金镶玉、祥云火炬与全高清/宽带奥运传播层解析', swatches: ['#D8B467', '#18294B', '#E6DCC8'] },
+          { page: 14, title: 'From Event Spike to Relationship · 从事件引爆到关系构建', caption: '“被看见”到“被信任”的长期代际工程与参考文献', swatches: ['#18294B', '#C8102E', '#F4EDE0'] }
+        ]
+      },
+      {
+        num: '04',
+        titleZh: '无印良品整合营销传播战略（IMC）',
+        titleEn: 'MUJI: INTEGRATED MARKETING COMMUNICATIONS STRATEGY',
+        tag: 'IMC & Crisis PR Strategy',
+        summaryZh: '结合 SWOT 量化排序、SMART 目标、ZMET 隐喻抽取、直接营销闭环及新疆棉舆情案例，构建涵盖营销传播、直接触点与危机公关的系统方案。',
+        summaryEn: 'A structured IMC plan for MUJI combining quantitative SWOT ranking, SMART objectives, ZMET metaphor elicitation, direct marketing loops, and crisis PR analysis.',
+        swatches: ['#7F1D1D', '#A3B18A', '#18294B'],
+        pages: [
+          { page: 15, title: 'SWOT, SMART & ZMET Positioning · 量化分析与 ZMET 隐喻', caption: 'SWOT 排序矩阵、SMART 目标设定与“光影=美感/空间=归属感”等核心隐喻', swatches: ['#7F1D1D', '#A3B18A', '#E6DCC8'] },
+          { page: 16, title: 'Direct Marketing & Crisis PR · 直接营销与 4R 危机管理', caption: 'MUJI passport 前后端闭环、新疆棉事件对比及 4R 危机响应机制', swatches: ['#7F1D1D', '#18294B', '#F4EDE0'] },
+          { page: 17, title: '4Cs Trust Recovery & Future Vision · 4Cs 沟通与未来展望', caption: '基于 4Cs 的信任修复策略与 ESG / 数智化 / 生态无界化展望', swatches: ['#A3B18A', '#7F1D1D', '#18294B'] }
+        ]
+      },
+      {
+        num: '05',
+        titleZh: '细节的隐喻：论《燃烧》中意象符号的思想表达',
+        titleEn: 'METAPHORS IN THE DETAILS: IMAGERY, SYMBOLISM, AND MEANING IN BURNING',
+        tag: 'Film Semiotics & Criticism',
+        summaryZh: '围绕李沧东电影《燃烧》中的视觉意象与象征细节展开符号学与思想解析，探讨拟像符号、空间线索与人物压抑背后的社会与存在表达。',
+        summaryEn: 'Explores imagery, recurring motifs, and symbolic details in Lee Chang-dong’s Burning, examining how visual signifiers articulate deeper social and existential themes.',
+        swatches: ['#2B3A42', '#D97706', '#18294B'],
+        pages: [
+          { page: 22, title: 'Signifiers, Simulacra & Theme · 符号聚类、拟像与思想主旨', caption: '围绕塑料棚、橘子、干涸枯井、猫与燃烧等意象构建的结构化长图解析', swatches: ['#2B3A42', '#D97706', '#E6DCC8'] }
+        ]
+      },
+      {
+        num: '06',
+        titleZh: '家的滋味：食物、记忆与归属感（C-STAR 故事策划）',
+        titleEn: 'A TASTE OF HOME: FOOD, MEMORY & BELONGING',
+        tag: 'Documentary & Story Development',
+        summaryZh: '以校园内一位来自福建的小吃摊主为切入点，运用 C-STAR 框架规划人物、场景、任务、行动与结果，探索地方饮食如何连接家乡记忆与校园归属感。',
+        summaryEn: 'Using the C-STAR framework to craft a human-interest story around a Fujian snack vendor on a Nanjing campus, connecting food, memory, and belonging.',
+        swatches: ['#8B5A2B', '#E07A5F', '#18294B'],
+        pages: [
+          { page: 23, title: 'C-STAR Overview & Structure · 故事概念、C-STAR 与结构', caption: 'Logline、人物/场景/任务/行动/结果拆解、三段式故事结构与拍摄采访计划', swatches: ['#8B5A2B', '#E07A5F', '#F4EDE0'] },
+          { page: 24, title: 'Evaluation & Creative Team · 评估维度与主创分工', caption: '选题切口、共鸣度评估与导演/制片/策划/摄影/剪辑/录音/采访团队协作', swatches: ['#6F4518', '#E07A5F', '#18294B'] }
+        ]
+      },
+      {
+        num: '07',
+        titleZh: '图书与杂志出版：编辑流程与内容生产实践',
+        titleEn: 'BOOK & MAGAZINE PUBLISHING: EDITORIAL WORKFLOWS AND PRODUCTION PRACTICES',
+        tag: 'Editorial & Publishing Practice',
+        summaryZh: '对比传统出版、自出版与合作出版模式，结合《哈利·波特与魔法石》出版历程与《三联生活周刊》采编视觉协作流程，梳理内容生产与传播机制。',
+        summaryEn: 'Compares book publishing models via Harry Potter and explores magazine workflows through Sanlian Life Weekly’s editorial, visual direction, and production stages.',
+        swatches: ['#9D2B50', '#F4ACB7', '#18294B'],
+        pages: [
+          { page: 25, title: 'Book Publishing Models & Case · 图书出版模式与《哈利·波特》案例', caption: '传统出版、自出版与合作出版流程及《哈利·波特与魔法石》出版历程', swatches: ['#9D2B50', '#F4ACB7', '#18294B'] },
+          { page: 28, title: 'Magazine Production Workflow · 《三联生活周刊》采编与视觉协作', caption: '选题策划、编务统筹、视觉总监、校对与主编审稿的协同生产流程', swatches: ['#831843', '#FBCFE8', '#18294B'] }
+        ]
+      },
+      {
+        num: '08',
+        titleZh: '《魔法之夜》：哈利·波特主题演播室节目策划与制作',
+        titleEn: 'THE WIZARDS TONIGHT SHOW: A HARRY POTTER-INSPIRED STUDIO PRODUCTION',
+        tag: 'Studio Hosting & Production',
+        summaryZh: '团队共同策划并录制融合嘉宾访谈、主持互动与主题礼物开箱的演播室节目，担任出镜主持人并参与文案修改翻译、AI 视觉设计与道具准备。',
+        summaryEn: 'A studio show combining interviews, on-camera hosting, and gift-opening segments, with roles in hosting, script editing/translation, AI visuals, and props.',
+        swatches: ['#6D28D9', '#F59E0B', '#18294B'],
+        pages: [
+          { page: 31, title: 'Multi-Session Studio Hosting · 三次演播室录制与节目实况', caption: '多机位演播室录制表现与出镜主持节奏打磨（下方剧场可观看完整片段）', swatches: ['#4C1D95', '#F59E0B', '#18294B'] }
+        ]
+      },
+      {
+        num: '09',
+        titleZh: '电影的诗性表达：陈凯歌导演风格与电影美学研究',
+        titleEn: 'THE POETICS OF CINEMA: A STUDY OF CHEN KAIGE’S DIRECTORIAL VISION',
+        tag: 'Director & Aesthetic Study',
+        summaryZh: '梳理陈凯歌不同时期代表作与《霸王别姬》《妖猫传》等影片，从历史人文主题、东方诗性美学、演员沉浸引导与细节打磨归纳其创作特征。',
+        summaryEn: 'Traces Chen Kaige’s representative works and film aesthetics across eras, focusing on poetic visual expression, historical themes, and directorial methods.',
+        swatches: ['#1F4E3D', '#C8102E', '#D8B467'],
+        pages: [
+          { page: 32, title: 'Periods, Works & Aesthetics · 分期代表作、表演张力与美学总结', caption: '陈凯歌导演生平与分期代表作、《妖猫传》与《霸王别姬》案例及创作方法论（3 Erlin Hope_00）', swatches: ['#1F4E3D', '#C8102E', '#D8B467'] }
+        ]
+      }
+    ];
+
+    // 扁平化所有可点击放大的画板列表
+    const ALL_PLATES = PROJECTS_DATA.flatMap((proj) =>
+      proj.pages.map((p) => ({
+        ...p,
+        projectNum: proj.num,
+        projectTitleZh: proj.titleZh
+      }))
+    );
+
+    function escapeXml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 内置构图海报兜底（当 ./imagine/ 下尚未放入对应图片时自动展示）
+    function buildFallbackPlateHtml(pageNum, titleText, subtitleText, swatches) {
+      const c1 = (swatches && swatches[0]) || '#18294B';
+      const c2 = (swatches && swatches[1]) || '#D8B467';
+      const c3 = (swatches && swatches[2]) || '#F4EDE0';
+      return `
+        <svg viewBox="0 0 800 1060" class="w-full h-full block bg-[#EFE7D6]" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="800" height="1060" fill="#F4EDE0" />
+          <rect x="36" y="36" width="728" height="988" rx="18" fill="none" stroke="#18294B" stroke-opacity="0.18" stroke-width="2" />
+          <rect x="72" y="84" width="656" height="420" rx="14" fill="${escapeXml(c1)}" />
+          <circle cx="590" cy="240" r="110" fill="${escapeXml(c2)}" opacity="0.85" />
+          <rect x="112" y="130" width="280" height="16" rx="8" fill="${escapeXml(c3)}" opacity="0.9" />
+          <text x="112" y="215" fill="#FFFFFF" font-size="38" font-weight="700" font-family="sans-serif">
+            PLATE ${escapeXml(String(pageNum).padStart(2, '0'))}
+          </text>
+          <text x="112" y="268" fill="#FFFFFF" fill-opacity="0.88" font-size="22" font-family="sans-serif">
+            ${escapeXml((titleText || '').slice(0, 34))}
+          </text>
+          <rect x="72" y="544" width="656" height="310" rx="14" fill="#FFFFFF" stroke="#18294B" stroke-opacity="0.12" />
+          <text x="108" y="605" fill="#18294B" font-size="24" font-weight="700" font-family="sans-serif">
+            ${escapeXml((titleText || 'Portfolio Plate').slice(0, 38))}
+          </text>
+          <text x="108" y="655" fill="#18294B" fill-opacity="0.72" font-size="18" font-family="sans-serif">
+            ${escapeXml((subtitleText || '').slice(0, 52))}
+          </text>
+          <text x="108" y="692" fill="#18294B" fill-opacity="0.72" font-size="18" font-family="sans-serif">
+            ${escapeXml((subtitleText || '').slice(52, 104))}
+          </text>
+          <text x="108" y="810" fill="#6E1622" font-size="16" font-weight="600" font-family="sans-serif">
+            Expected file: ${escapeXml(decodeURIComponent(getPlateImageUrl(pageNum)))}
+          </text>
+          <rect x="72" y="886" width="200" height="86" rx="10" fill="${escapeXml(c1)}" />
+          <rect x="300" y="886" width="200" height="86" rx="10" fill="${escapeXml(c2)}" />
+          <rect x="528" y="886" width="200" height="86" rx="10" fill="#18294B" />
+        </svg>
+      `;
+    }
+
+    // 统一画板渲染：优先读取 ./imagine/ 下的真实长图文件名，若未放图则自动切换为内置构图海报
+    function renderPageVisualHtml(pageNum, titleText, subtitleText, swatches, imgClass = 'w-full h-auto object-contain') {
+      const imgUrl = getPlateImageUrl(pageNum);
+      const altText = escapeXml(`Plate ${String(pageNum).padStart(2, '0')} · ${titleText || ''}`);
+      const fallbackSvg = buildFallbackPlateHtml(pageNum, titleText, subtitleText, swatches);
+      return `
+        <div class="relative w-full flex items-start justify-center">
+          <img
+            src="${imgUrl}"
+            alt="${altText}"
+            loading="lazy"
+            class="${imgClass}"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
+          />
+          <div style="display:none;" class="w-full">
+            ${fallbackSvg}
+          </div>
+        </div>
+      `;
+    }
+
+    // 酒红丝绒剧场 HTML 生成（点击拉开幕布并嵌入 YouTube 播放器）
+    function renderTheaterHtml(theater) {
+      const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(theater.videoId)}?rel=0&modestbranding=1`;
+      return `
+        <section id="${theater.id}" class="my-10 rounded-2xl overflow-hidden border border-gold/30 velvet-stage text-cream">
+          <div class="px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
+                VELVET SCREENING THEATER · FILM REEL
+              </div>
+              <h4 class="font-serifZh text-lg sm:text-xl font-bold mt-0.5">${theater.titleZh}</h4>
+              <p class="text-xs text-cream/75 mt-0.5">${theater.descZh}</p>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onclick="toggleTheaterCurtain('${theater.id}', '${theater.videoId}')"
+                class="px-4 py-2 rounded-full bg-gold text-navyDeep font-bold text-xs hover:bg-cream transition-colors"
+              >
+                拉开 / 收起幕布 · Curtain
+              </button>
+              <a
+                href="${theater.watchUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-full border border-white/25 hover:border-gold text-xs text-cream/90"
+              >
+                YouTube 打开 ↗
+              </a>
+            </div>
+          </div>
+
+          <div id="${theater.id}-box" class="relative aspect-video w-full bg-black overflow-hidden">
+            <div class="velvet-valance absolute top-0 inset-x-0 h-5"></div>
+            <div class="curtain-panel curtain-left absolute inset-y-0 left-0 w-1/2 flex items-center justify-end pr-4">
+              <span class="text-gold/80 text-xs tracking-widest uppercase hidden sm:inline">CLICK CURTAIN</span>
+            </div>
+            <div class="curtain-panel curtain-right absolute inset-y-0 right-0 w-1/2 flex items-center justify-start pl-4">
+              <span class="text-gold/80 text-xs tracking-widest uppercase hidden sm:inline">TO PLAY FILM</span>
+            </div>
+
+            <div
+              id="${theater.id}-player"
+              class="w-full h-full flex flex-col items-center justify-center p-6 text-center"
+              data-embed-src="${embedSrc}"
+            >
+              <p class="text-sm text-cream/85 mb-3">点击上方「拉开 / 收起幕布」即可在剧场内播放 YouTube 影片</p>
+              <button
+                type="button"
+                onclick="toggleTheaterCurtain('${theater.id}', '${theater.videoId}')"
+                class="px-5 py-2.5 rounded-full bg-velvet hover:bg-velvetDark border border-gold/50 text-cream text-xs font-semibold"
+              >
+                Open the Curtain · 立即播放
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleTheaterCurtain(theaterId, videoId) {
+      const box = document.getElementById(`${theaterId}-box`);
+      const playerMount = document.getElementById(`${theaterId}-player`);
+      if (!box || !playerMount) return;
+
+      const isOpen = box.classList.toggle('theater-open');
+      if (isOpen) {
+        if (!playerMount.querySelector('iframe')) {
+          playerMount.innerHTML = `
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1"
+              title="YouTube Film Player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          `;
+        }
+      } else {
+        const iframe = playerMount.querySelector('iframe');
+        if (iframe && iframe.contentWindow) {
+          try {
+            iframe.contentWindow.postMessage(
+              JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+              '*'
+            );
+          } catch (_) {}
+        }
+      }
+    }
+
+    // 渲染页面主体结构
+    function renderPortfolio() {
+      const heroMount = document.getElementById('heroPlateMount');
+      if (heroMount) {
+        heroMount.innerHTML = renderPageVisualHtml(
+          3,
+          'Yulishanren · 予里山人',
+          '东方香氛品牌策划与《寻香记》AIGC 品牌形象片',
+          ['#4A6B82', '#5F7D5A', '#3B281E']
+        );
+      }
+
+      const indexGrid = document.getElementById('projectIndexGrid');
+      const detailContainer = document.getElementById('projectsDetailContainer');
+      if (!indexGrid || !detailContainer) return;
+
+      indexGrid.innerHTML = PROJECTS_DATA.map((proj) => {
+        const firstPage = proj.pages[0];
+        const thumbHtml = renderPageVisualHtml(
+          firstPage.page,
+          firstPage.title,
+          proj.titleZh,
+          proj.swatches
+        );
+        return `
+          <a
+            href="#project-${proj.num}"
+            class="group rounded-2xl overflow-hidden bg-white/85 border border-navy/15 hover:border-velvet transition-all shadow-sm hover:shadow-md flex flex-col"
+          >
+            <div class="h-52 w-full overflow-y-auto strip-scroll bg-navyDeep/5 border-b border-navy/10">
+              ${thumbHtml}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between text-xs text-velvet font-bold mb-1">
+                  <span>PROJECT ${proj.num}</span>
+                  <span class="text-navy/60 font-normal">${proj.tag}</span>
+                </div>
+                <h3 class="font-serifZh font-bold text-base text-navy group-hover:text-velvet transition-colors line-clamp-2">
+                  ${proj.titleZh}
+                </h3>
+              </div>
+              <span class="text-xs text-navy/70 font-medium">查看详情与画板 →</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      detailContainer.innerHTML = PROJECTS_DATA.map((proj) => {
+        const theaterAfter = THEATER_CONFIGS.find((t) => t.afterProject === proj.num);
+        const pagesHtml = proj.pages
+          .map((p) => {
+            const globalIdx = ALL_PLATES.findIndex(
+              (item) => item.projectNum === proj.num && item.page === p.page
+            );
+            const visualHtml = renderPageVisualHtml(p.page, p.title, p.caption, p.swatches);
+            return `
+              <article class="rounded-2xl bg-white/85 border border-navy/15 overflow-hidden shadow-sm flex flex-col">
+                <div
+                  class="h-72 sm:h-80 w-full overflow-y-auto strip-scroll bg-navyDeep/5 border-b border-navy/10 cursor-pointer"
+                  onclick="openLightbox(${globalIdx})"
+                  title="点击放大查看长图"
+                >
+                  ${visualHtml}
+                </div>
+                <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="text-[11px] font-bold tracking-wider text-velvet uppercase">
+                      PLATE ${String(p.page).padStart(2, '0')}
+                    </div>
+                    <h4 class="font-serifZh font-bold text-sm sm:text-base text-navy mt-0.5">${p.title}</h4>
+                    <p class="text-xs text-navy/75 mt-1 leading-relaxed">${p.caption}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openLightbox(${globalIdx})"
+                    class="self-start text-xs font-semibold text-navy hover:text-velvet underline underline-offset-4 pt-1"
+                  >
+                    全屏放大阅览 · Expand
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        return `
+          <div id="project-${proj.num}" class="scroll-mt-20 space-y-6">
+            <div class="border-b border-navy/20 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div class="space-y-1.5 max-w-3xl">
+                <span class="text-xs font-bold tracking-[0.2em] text-velvet uppercase">
+                  PROJECT ${proj.num} · ${proj.tag}
+                </span>
+                <h3 class="font-serifZh text-2xl sm:text-3xl font-bold text-navy">${proj.titleZh}</h3>
+                <p class="font-serifEn text-base sm:text-lg text-navy/75">${proj.titleEn}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${proj.swatches
+                  .map((hex) => `<span class="w-5 h-5 rounded-full border border-black/15" style="background:${hex}" title="${hex}"></span>`)
+                  .join('')}
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-navy/85 leading-relaxed max-w-4xl">
+              ${proj.summaryZh}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${pagesHtml}
+            </div>
+
+            ${theaterAfter ? renderTheaterHtml(theaterAfter) : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Lightbox 逻辑
+    let currentLightboxIndex = 0;
+
+    function openLightbox(index) {
+      if (index < 0 || index >= ALL_PLATES.length) index = 0;
+      currentLightboxIndex = index;
+      const item = ALL_PLATES[currentLightboxIndex];
+      const modal = document.getElementById('lightboxModal');
+      const titleEl = document.getElementById('lbTitle');
+      const mountEl = document.getElementById('lbVisualMount');
+      const capEl = document.getElementById('lbCaption');
+
+      if (!modal || !titleEl || !mountEl || !capEl) return;
+      titleEl.textContent = `[${currentLightboxIndex + 1}/${ALL_PLATES.length}] ${item.title}`;
+      mountEl.innerHTML = renderPageVisualHtml(
+        item.page,
+        item.title,
+        item.caption,
+        item.swatches,
+        'w-full max-w-3xl h-auto object-contain rounded-lg'
+      );
+      capEl.textContent = `${item.projectTitleZh} — ${item.caption}`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function stepLightbox(delta) {
+      if (!ALL_PLATES.length) return;
+      currentLightboxIndex = (currentLightboxIndex + delta + ALL_PLATES.length) % ALL_PLATES.length;
+      openLightbox(currentLightboxIndex);
+    }
+
+    function handleLightboxBackdropClick(e) {
+      if (e.target && e.target.id === 'lightboxModal') {
+        closeLightbox();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function copyContactText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label}：${text}`);
+      } catch (_) {
+        showToast(text);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderPortfolio();
+      } catch (err) {
+        console.error('Portfolio render error:', err);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('lightboxModal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      const swipeStage = document.getElementById('lbSwipeStage');
+      if (swipeStage) {
+        let startX = 0;
+        swipeStage.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) startX = e.touches[0].clientX;
+        }, { passive: true });
+        swipeStage.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 60) {
+            stepLightbox(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+    });
+  </script>
+</body>
+</html>
